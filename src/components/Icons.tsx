@@ -1,16 +1,58 @@
-// Iconos SVG en línea (sustituyen react-native-vector-icons)
-type P = { size?: number };
-const svg = (size: number, d: string) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d={d} />
+import type { SVGProps } from 'react';
+
+type P = SVGProps<SVGSVGElement>;
+const base = (p: P) => ({
+  viewBox: '0 0 24 24',
+  fill: 'none',
+  stroke: 'currentColor',
+  strokeWidth: 1.8,
+  strokeLinecap: 'round' as const,
+  strokeLinejoin: 'round' as const,
+  'aria-hidden': true,
+  ...p,
+});
+
+export const IconHome = (p: P) => (
+  <svg {...base(p)}><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" /></svg>
+);
+export const IconCards = (p: P) => (
+  <svg {...base(p)}><rect x="3" y="6" width="13" height="15" rx="2" /><path d="M8 3h11a2 2 0 0 1 2 2v12" /></svg>
+);
+export const IconTarget = (p: P) => (
+  <svg {...base(p)}><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="5" /><circle cx="12" cy="12" r="1" /></svg>
+);
+export const IconInfo = (p: P) => (
+  <svg {...base(p)}><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8h.01" /></svg>
+);
+export const IconPlay = (p: P) => (
+  <svg {...base(p)}><path d="M11 5 6 9H3v6h3l5 4z" /><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" /></svg>
+);
+export const IconArrowRight = (p: P) => (
+  <svg {...base(p)}><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+);
+export const IconArrowLeft = (p: P) => (
+  <svg {...base(p)}><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
+);
+export const IconFlame = (p: P) => (
+  <svg {...base(p)}><path d="M12 22c4 0 7-2.7 7-6.8 0-3.7-2.6-5.9-4-8.2-.6 2-1.6 3-3 3.5.3-3-1-6.2-4-8.5 0 4-4 6.9-4 12.4C4 19.2 8 22 12 22z" /></svg>
+);
+export const IconCheck = (p: P) => (
+  <svg {...base(p)}><path d="M5 12.5 10 17 19 7.5" /></svg>
+);
+export const IconX = (p: P) => (
+  <svg {...base(p)}><path d="M6 6l12 12M18 6 6 18" /></svg>
+);
+export const IconSun = (p: P) => (
+  <svg {...base(p)}><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
+);
+export const IconMoon = (p: P) => (
+  <svg {...base(p)}><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" /></svg>
+);
+export const IconDownload = (p: P) => (
+  <svg {...base(p)}><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg>
+);
+export const IconGithub = (p: P) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...p}>
+    <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.3 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z" />
   </svg>
 );
-export const HomeIcon = ({ size = 28 }: P) => svg(size, 'M3 11 12 3l9 8M5 9.5V21h5v-6h4v6h5V9.5');
-export const FlameIcon = ({ size = 28 }: P) => svg(size, 'M12 22c4 0 7-3 7-7 0-4-3-6-4-10-2 2-3 4-3 6-1-1-2-2-2-4-3 2-5 5-5 8 0 4 3 7 7 7z');
-export const SignOutIcon = ({ size = 28 }: P) => svg(size, 'M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9');
-export const ChevronLeft = ({ size = 32 }: P) => svg(size, 'M15 18l-6-6 6-6');
-export const BookIcon = ({ size = 28 }: P) => svg(size, 'M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8z');
-export const TrophyIcon = ({ size = 28 }: P) => svg(size, 'M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3');
-export const EyeIcon = ({ size = 22 }: P) => svg(size, 'M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z');
-export const EyeOffIcon = ({ size = 22 }: P) => svg(size, 'M17.9 17.9A10 10 0 0 1 12 19c-7 0-11-7-11-7a18 18 0 0 1 5-5.9M9.9 4.2A9 9 0 0 1 12 4c7 0 11 7 11 7a18 18 0 0 1-2.2 3.2M1 1l22 22');
-export const VolumeIcon = ({ size = 22 }: P) => svg(size, 'M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14');

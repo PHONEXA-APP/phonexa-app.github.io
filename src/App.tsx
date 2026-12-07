@@ -1,59 +1,42 @@
-import { useState } from 'react';
-import { Navigate, Outlet, Route, Routes } from 'react-router-dom';
-import { useAuth } from './context/AuthContext';
-import SplashScreen from './screens/SplashScreen';
-import WelcomeScreen from './screens/WelcomeScreen';
-import LoginScreen from './screens/LoginScreen';
-import RegisterScreen from './screens/RegisterScreen';
-import HomeScreen from './screens/HomeScreen';
-import CardScreen from './screens/CardScreen';
-import QuizScreen from './screens/QuizScreen';
-import StreakScreen from './screens/StreakScreen';
-import LogoutScreen from './screens/LogoutScreen';
-import TabBar from './components/TabBar';
+import { useEffect } from 'react';
+import { Layout } from './components/Layout';
+import { UpdateToast } from './components/UpdateToast';
+import { useRoute } from './lib/router';
+import { ProgressProvider } from './lib/progress';
+import { stop } from './lib/audio';
+import Home from './screens/Home';
+import Learn from './screens/Learn';
+import Quiz from './screens/Quiz';
+import Result from './screens/Result';
+import About from './screens/About';
 
-function PrivateLayout() {
-  const { userLogged } = useAuth();
-  if (!userLogged) return <Navigate to="/welcome" replace />;
-  return <Outlet />;
-}
-
-function TabsLayout() {
-  return (
-    <>
-      <Outlet />
-      <TabBar />
-    </>
-  );
-}
-
-function PublicLayout() {
-  const { userLogged } = useAuth();
-  if (userLogged) return <Navigate to="/" replace />;
-  return <Outlet />;
-}
+const TITLES: Record<string, string> = {
+  home: 'Phonexa · Alfabeto aeronáutico',
+  learn: 'Aprender · Phonexa',
+  quiz: 'Reto · Phonexa',
+  result: 'Resultado · Phonexa',
+  about: 'Acerca del proyecto · Phonexa',
+};
 
 export default function App() {
-  const [showSplash, setShowSplash] = useState(true);
-  if (showSplash) return <SplashScreen onAnimationEnd={() => setShowSplash(false)} />;
+  const route = useRoute();
+
+  useEffect(() => {
+    document.title = TITLES[route.name];
+    stop();
+    window.scrollTo({ top: 0 });
+  }, [route.name]);
 
   return (
-    <Routes>
-      <Route element={<PublicLayout />}>
-        <Route path="/welcome" element={<WelcomeScreen />} />
-        <Route path="/login" element={<LoginScreen />} />
-        <Route path="/register" element={<RegisterScreen />} />
-      </Route>
-      <Route element={<PrivateLayout />}>
-        <Route element={<TabsLayout />}>
-          <Route path="/" element={<HomeScreen />} />
-          <Route path="/racha" element={<StreakScreen />} />
-          <Route path="/logout" element={<LogoutScreen />} />
-        </Route>
-        <Route path="/card" element={<CardScreen />} />
-        <Route path="/quiz" element={<QuizScreen />} />
-      </Route>
-      <Route path="*" element={<Navigate to="/" replace />} />
-    </Routes>
+    <ProgressProvider>
+      <Layout route={route}>
+        {route.name === 'home' && <Home />}
+        {route.name === 'learn' && <Learn index={route.index} />}
+        {route.name === 'quiz' && <Quiz key={String(route.resume) + location.hash} resume={route.resume} />}
+        {route.name === 'result' && <Result />}
+        {route.name === 'about' && <About />}
+      </Layout>
+      <UpdateToast />
+    </ProgressProvider>
   );
 }

@@ -1,12 +1,19 @@
-node_modules
-dist
-dev-dist
-*.local
+# Dependencias
+node_modules/
+
+# Build
+dist/
+dev-dist/
+*.tsbuildinfo
+
+# Entorno
 .env
 .env.*
 !.env.example
+
+# Editor / SO
 .DS_Store
-*.log
+.idea
 .vscode/*
 !.vscode/extensions.json
-.idea
+*.log

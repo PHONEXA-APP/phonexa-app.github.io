@@ -1,112 +1,111 @@
-<p align="center">
-  <img src="public/icons/icon-192.png" width="96" alt="PHONEXA" />
-</p>
+<div align="center">
 
-<h1 align="center">PHONEXA · PWA</h1>
+<img src="public/pwa-192.png" width="88" alt="Phonexa">
 
-<p align="center"><b>Domina el Alfabeto Aeronáutico en tiempo récord.</b></p>
+# PHONEXA · PWA
 
-PHONEXA es una **Progressive Web App** para aprender y practicar el **Alfabeto Fonético Aeronáutico OACI/ICAO** (Alpha, Bravo, Charlie…). Es la versión web instalable de la app móvil hecha en React Native ([APP_MOVIL_PHONEXA](https://github.com/Leonardo-Martinez-M/APP_MOVIL_PHONEXA)): usa el mismo backend, el mismo diseño y el mismo flujo, pero corre en cualquier navegador y se puede instalar en Android, iOS y escritorio sin pasar por una tienda de apps.
+**Aprende el alfabeto aeronáutico OTAN/OACI — Alfa, Bravo, Charlie… — con tarjetas, audio y retos contrarreloj.**
 
-![Capturas de PHONEXA](docs/screenshots.png)
+Pensada para estudiantes de aviación y de control de tránsito aéreo · Progressive Web App · offline-first · sin cuentas
 
-## ✨ Funcionalidades
+</div>
 
-- **Registro e inicio de sesión** contra el backend de PHONEXA (token JWT guardado en el navegador).
-- **Aprender el alfabeto**: carrusel de tarjetas con la letra, la palabra clave, su pronunciación, la bandera de señales y el **audio de la pronunciación**.
-- **Cuestionarios y retos**: preguntas aleatorias con 30 s por pregunta, sin repetir preguntas ya vistas.
-- **Rachas**: cada respuesta correcta suma a tu racha; puedes guardarla y continuarla después, o empezar de nuevo. Animaciones Lottie (🔥 / 😢) según el resultado.
-- **Instalable y offline**: manifiesto web, service worker (Workbox) y caché del alfabeto, imágenes y audios para seguir estudiando sin conexión.
-- Diseño *mobile‑first* con soporte para *safe areas* (notch) y `prefers-reduced-motion`.
+![Capturas de Phonexa](docs/screenshots.png)
 
-## 🧰 Tecnologías
+## Qué es
 
-| Área | Herramienta |
-| --- | --- |
-| UI | React 19 + TypeScript |
-| Build | Vite + `vite-plugin-pwa` (Workbox) |
-| Navegación | React Router |
-| HTTP | Axios |
-| Animaciones | `lottie-react` y CSS |
-| Tipografía | Montserrat Alternates (OFL) |
+PHONEXA ayuda a memorizar las 26 palabras del alfabeto radiotelefónico que usan pilotos y controladores para deletrear por radio sin errores (OTAN/OACI). Es la versión web instalable de la app móvil [APP_MOVIL_PHONEXA](https://github.com/Leonardo-Martinez-M/APP_MOVIL_PHONEXA): corre en cualquier navegador, se instala en Android, iOS y escritorio sin pasar por una tienda y funciona en modo avión.
 
-## 🚀 Puesta en marcha
+- **Aprender:** tarjetas deslizables con la letra, la palabra, cómo se pronuncia, su pictograma y su audio.
+- **Retos:** 30 s por pregunta, por pronunciación, por letra o de oído. Cada acierto suma a la racha; tras acertar puedes seguir o *guardar y salir* (15 s para decidir) y retomarla después.
+- **Progreso local:** mejor racha, retos jugados y tarjetas repasadas, guardados solo en el dispositivo.
+- **Instalable y 100 % offline:** todo el contenido viaja con la app; no hay login ni servidor.
 
-Requisitos: **Node.js 20 o superior**.
+## Evolución del proyecto
 
-```bash
+| | v1 · App móvil | v2 · PWA (este repo) |
+|---|---|---|
+| Cliente | React Native 0.81 | React 19 + TypeScript + Vite |
+| Datos | API REST propia (NestJS + Prisma + PostgreSQL) | Empaquetados en el build (`src/data/alphabet.ts`, `public/alphabet/`) |
+| Acceso | Login/registro con JWT | Sin cuentas |
+| Quiz | Endpoint `/aeronautical-alphabet/quiz/random` | Generado en el cliente con la misma lógica (`src/lib/quiz.ts`) |
+| Offline | Caché parcial con AsyncStorage | Service worker (Workbox) que precachea todo en la instalación |
+
+## Decisiones técnicas
+
+- **Offline-first.** `vite-plugin-pwa` genera un service worker que precachea HTML, JS, CSS, fuente, 26 SVG y 26 MP3. Con `clientsClaim`, funciona sin conexión desde la primera visita.
+- **Audio sin red.** `<audio src="*.mp3">` hace peticiones *Range* que el precache no atiende; por eso los MP3 se leen con `fetch` (servido desde el precache) y se reproducen desde una URL `blob:` (`src/lib/audio.ts`).
+- **Ligera.** Sin router ni gestor de estado externos: router por hash (`src/lib/router.ts`), Context para el progreso y `localStorage` para persistir.
+- **Accesible.** Teclado (← → y espacio en tarjetas; 1–4 y Enter en retos), foco visible, `aria-live` en temporizadores y resultados, modo oscuro y `prefers-reduced-motion`.
+- **Diseño verde y blanco** inspirado en la plantilla «Recents» de Framer: Host Grotesk con interletrado negativo, titulares en dos tonos, cifras grandes, botones píldora, maquetas de teléfono en abanico y una tarjeta protagonista en degradado verde (`#00BF63` → `#0A4C40`, los colores de la app original).
+
+## Puesta en marcha
+
+Requiere **Node.js 20 o superior**.
+
+```sh
 npm install
+npm run dev       # servidor de desarrollo en http://localhost:5173
 ```
-
-```bash
-cp .env.example .env
-```
-
-```bash
-npm run dev
-```
-
-La app queda disponible en `http://localhost:5173`.
-
-### Scripts
 
 | Comando | Descripción |
 | --- | --- |
-| `npm run dev` | Servidor de desarrollo con recarga en caliente |
+| `npm run dev` | Servidor de desarrollo |
 | `npm run build` | Verificación de tipos + build de producción en `dist/` (incluye el service worker) |
-| `npm run preview` | Sirve el build de producción localmente para probar la instalación de la PWA |
-| `npm run typecheck` | Solo verificación de tipos |
+| `npm run preview` | Sirve `dist/` en `http://localhost:4173` para probar la instalación y el modo offline |
+| `npm run icons` | Regenera los PNG de la PWA desde `public/favicon.svg` (requiere Playwright) |
 
-### Variables de entorno
+### Variables de entorno (opcionales)
 
-| Variable | Descripción | Valor por defecto |
+Copia `.env.example` a `.env`:
+
+| Variable | Descripción | Por defecto |
 | --- | --- | --- |
-| `VITE_API_URL` | URL base del backend de PHONEXA | `https://backend-phonexa.onrender.com` |
+| `VITE_BASE` | Ruta base si se publica en un subdirectorio (p. ej. `/PHONEXA-PWA/`) | `/` |
+| `VITE_CARRNOTAURUS_URL` | Enlace al sitio de Carrnotaurus en la sección *Acerca* | vacío (oculta el botón) |
 
-> El backend debe permitir peticiones **CORS** desde el dominio donde se publique la PWA.
+## Despliegue
 
-## 📲 Instalar la app
+- **GitHub Pages (incluido):** `.github/workflows/deploy.yml` compila y publica en cada push a `main`. Solo activa *Settings › Pages › Source = GitHub Actions*. La URL queda en `https://leonardo-martinez-m.github.io/PHONEXA-PWA/`. Para el enlace de Carrnotaurus, crea la variable de repositorio `CARRNOTAURUS_URL`.
+- **Cloudflare Pages / Netlify / Vercel:** comando `npm run build`, carpeta `dist`. `public/_headers` evita que el CDN cachee `sw.js` y el manifiesto, para que las actualizaciones lleguen (la app muestra un aviso *Actualizar*).
 
-1. Publica el contenido de `dist/` en cualquier hosting estático con **HTTPS** (Vercel, Netlify, GitHub Pages, Cloudflare Pages…). Configura el *fallback* de rutas a `index.html`.
-2. Abre la URL en el móvil:
-   - **Android / Chrome**: menú ⋮ → *Instalar aplicación*.
-   - **iOS / Safari**: botón Compartir → *Agregar a pantalla de inicio*.
+### Instalar la app
 
-## 🗂️ Estructura
+- **Android / Chrome:** botón *Instalar* en la app o menú ⋮ › *Instalar aplicación*.
+- **iOS / Safari:** Compartir › *Agregar a pantalla de inicio*.
+
+## Estructura
 
 ```
-src/
-├── api/          # Cliente HTTP, autenticación y servicios del alfabeto/quiz
-├── assets/       # Imágenes y animaciones Lottie
-├── components/   # Header, TabBar, menú, iconos, toast
-├── constants/    # Colores y llaves de almacenamiento
-├── context/      # AuthContext (sesión del usuario)
-├── screens/      # Splash, Welcome, Login, Register, Home, Card, Quiz, Racha, Logout
-├── styles/       # Estilos globales
-└── types/        # Interfaces de la API
+.github/workflows/deploy.yml   # build + publicación en GitHub Pages
 public/
-├── fonts/        # Montserrat Alternates
-└── icons/        # Íconos de la PWA
+  alphabet/icons/*.svg         # 26 pictogramas (antes servidos por el backend)
+  alphabet/sounds/*.mp3        # 26 pronunciaciones
+  brand/                       # logo de Carrnotaurus
+  favicon.svg, pwa-*.png       # íconos de la PWA
+  _headers                     # caché del CDN
+scripts/generate-icons.mjs     # genera los PNG desde el SVG
+src/
+  data/alphabet.ts             # las 26 tarjetas (antes en la base de datos)
+  lib/                         # quiz, audio, router, progreso, instalación, almacenamiento
+  screens/                     # Inicio, Aprender, Reto, Resultado, Acerca
+  components/                  # Layout, maquetas de teléfono, íconos, aviso de actualización
+  config.ts                    # autor, colaboradores y estudio
 ```
-
-## 🔌 API utilizada
-
-| Método | Endpoint | Uso |
-| --- | --- | --- |
-| `POST` | `/users` | Registro |
-| `POST` | `/auth/login` | Inicio de sesión (devuelve `access_token`) |
-| `GET` | `/aeronautical-alphabet` | Lista completa del alfabeto |
-| `GET` | `/aeronautical-alphabet/quiz/random` | Pregunta aleatoria del cuestionario |
 
 ## 👥 Equipo y agradecimientos
 
-Desarrollado por **[Leonardo Martínez](https://github.com/Leonardo-Martinez-M)**, con la valiosa ayuda de mis compañeros de trabajo, que colaboraron en el desarrollo de PHONEXA:
+Diseñado y desarrollado por **[Leonardo Martínez M.](https://github.com/Leonardo-Martinez-M)**, con la valiosa ayuda de mis compañeros de trabajo, que colaboraron en el desarrollo de PHONEXA:
 
 - **[@IngEsau](https://github.com/IngEsau)**
 - **[@IngGabrielGonzalez99](https://github.com/IngGabrielGonzalez99)**
 
 ¡Gracias por su apoyo! 🙌
 
-## 📄 Licencias de terceros
+Un proyecto del portafolio de **CARRNOTAURUS**.
 
-La tipografía Montserrat Alternates se distribuye bajo la [SIL Open Font License](public/fonts/OFL.txt).
+## Créditos
+
+- Pictogramas, audios y pronunciaciones del backend original [BACKEND_PHONEXA](https://github.com/Leonardo-Martinez-M/BACKEND_PHONEXA).
+- Tipografía Host Grotesk (SIL Open Font License), vía Fontsource.
+- Estructura visual inspirada en la plantilla «Recents» de Framer.

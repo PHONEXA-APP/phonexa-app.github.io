@@ -2,50 +2,46 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 
+// Ruta base del despliegue. Ej.: VITE_BASE=/phonexa/ para GitHub Pages en un subdirectorio.
+const base = process.env.VITE_BASE ?? '/';
+
 export default defineConfig({
+  base,
   plugins: [
     react(),
     VitePWA({
-      registerType: 'autoUpdate',
-      includeAssets: ['favicon.png', 'icons/apple-touch-icon.png', 'fonts/*.ttf'],
+      registerType: 'prompt',
+      injectRegister: false,
+      includeAssets: ['favicon.svg', 'apple-touch-icon.png', 'brand/*.svg'],
       manifest: {
-        name: 'PHONEXA',
-        short_name: 'PHONEXA',
-        description: 'Domina el Alfabeto Aeronáutico en tiempo récord',
-        lang: 'es',
-        start_url: '/',
-        scope: '/',
+        id: base,
+        name: 'Phonexa · Alfabeto aeronáutico',
+        short_name: 'Phonexa',
+        description:
+          'Aprende el alfabeto aeronáutico OTAN/OACI con tarjetas, pronunciación en audio y retos contrarreloj. Para estudiantes de aviación y control de tránsito aéreo. Funciona sin conexión.',
+        lang: 'es-MX',
+        dir: 'ltr',
+        start_url: base,
+        scope: base,
         display: 'standalone',
         orientation: 'portrait',
-        background_color: '#0A4C40',
-        theme_color: '#00BF63',
+        background_color: '#ffffff',
+        theme_color: '#00bf63',
+        categories: ['education'],
         icons: [
-          { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' },
-          { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' },
-          { src: 'icons/maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+          { src: 'pwa-192.png', sizes: '192x192', type: 'image/png' },
+          { src: 'pwa-512.png', sizes: '512x512', type: 'image/png' },
+          { src: 'pwa-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,png,svg,ttf,json}'],
-        navigateFallback: '/index.html',
-        runtimeCaching: [
-          {
-            // Alfabeto completo: cache primero (cambia poco)
-            urlPattern: ({ url }) => url.pathname === '/aeronautical-alphabet',
-            handler: 'StaleWhileRevalidate',
-            options: { cacheName: 'phonexa-alphabet' },
-          },
-          {
-            // Imágenes SVG y audios de pronunciación
-            urlPattern: ({ request }) => request.destination === 'image' || request.destination === 'audio',
-            handler: 'CacheFirst',
-            options: {
-              cacheName: 'phonexa-media',
-              expiration: { maxEntries: 200, maxAgeSeconds: 60 * 60 * 24 * 30 },
-              rangeRequests: true,
-            },
-          },
-        ],
+        // Todo el contenido (tarjetas, íconos, audios y fuentes) se precachea en la instalación:
+        // la app no hace ninguna petición de red después de la primera visita.
+        globPatterns: ['**/*.{js,css,html,svg,png,mp3,woff2,webmanifest}'],
+        navigateFallback: 'index.html',
+        cleanupOutdatedCaches: true,
+        // Controla la página desde la primera visita, para que funcione offline sin recargar.
+        clientsClaim: true,
       },
     }),
   ],

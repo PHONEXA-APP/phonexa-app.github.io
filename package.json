@@ -1,31 +1,50 @@
 {
   "name": "phonexa-pwa",
+  "version": "2.0.0",
   "private": true,
-  "version": "1.0.0",
-  "description": "PHONEXA — Progressive Web App para dominar el Alfabeto Aeronáutico (OACI)",
   "type": "module",
+  "description": "PWA para aprender el alfabeto aeronáutico OTAN/OACI, pensada para estudiantes de aviación y control de tránsito aéreo. Offline-first, sin cuentas.",
+  "author": "Leonardo Martínez M.",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "typecheck": "tsc -b --noEmit"
+    "icons": "node scripts/generate-icons.mjs",
+    "lint": "tsc -b --noEmit"
   },
   "engines": {
     "node": ">=20"
   },
   "dependencies": {
-    "axios": "^1.22.0",
-    "lottie-react": "^3.1.2",
+    "@fontsource-variable/host-grotesk": "^5.3.1",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "react-router-dom": "^7.18.7"
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
     "typescript": "^7.0.2",
     "vite": "^8.4.1",
-    "vite-plugin-pwa": "^2.0.0"
-  }
+    "vite-plugin-pwa": "^2.0.0",
+    "workbox-window": "^7.4.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Leonardo-Martinez-M/PHONEXA-PWA.git"
+  },
+  "contributors": [
+    "IngEsau (https://github.com/IngEsau)",
+    "IngGabrielGonzalez99 (https://github.com/IngGabrielGonzalez99)"
+  ],
+  "keywords": [
+    "pwa",
+    "alfabeto-aeronautico",
+    "nato-phonetic-alphabet",
+    "aviacion",
+    "react",
+    "vite",
+    "offline-first"
+  ]
 }
