@@ -1,5 +1,5 @@
 /**
- * Reproductor único: evita que se encimen pronunciaciones (antes `react-native-sound`).
+ * Reproductor único: evita que se encimen pronunciaciones.
  *
  * Los MP3 se leen con `fetch` y se reproducen desde una URL `blob:`. Así funcionan sin
  * conexión: `<audio src="…mp3">` pide rangos de bytes (Range) que el precache del service

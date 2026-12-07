@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { href, type Route } from '../lib/router';
-import { AUTHOR, COLLABORATORS, STUDIO } from '../config';
+import { AUTHOR, COLLABORATORS } from '../config';
 import { IconCards, IconHome, IconInfo, IconMoon, IconSun, IconTarget } from './Icons';
 
 const NAV = [
@@ -86,20 +86,7 @@ export function Layout({ route, children }: { route: Route; children: ReactNode 
                 <h4>Proyecto</h4>
                 <ul>
                   <li><a href={AUTHOR.repo} target="_blank" rel="noreferrer">Código fuente</a></li>
-                  <li><a href={AUTHOR.mobileRepo} target="_blank" rel="noreferrer">App móvil original</a></li>
                   <li><a href={href.about}>Equipo</a></li>
-                </ul>
-              </div>
-              <div>
-                <h4>Estudio</h4>
-                <ul>
-                  <li>
-                    {STUDIO.url ? (
-                      <a href={STUDIO.url} target="_blank" rel="noreferrer">{STUDIO.name}</a>
-                    ) : (
-                      STUDIO.name
-                    )}
-                  </li>
                 </ul>
               </div>
             </div>
@@ -114,7 +101,7 @@ export function Layout({ route, children }: { route: Route; children: ReactNode 
                   </span>
                 ))}
               </span>
-              <span>Un proyecto de {STUDIO.name}</span>
+              <span>© {new Date().getFullYear()} Phonexa</span>
             </div>
           </div>
         </footer>

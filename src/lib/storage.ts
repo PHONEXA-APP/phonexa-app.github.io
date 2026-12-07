@@ -1,4 +1,4 @@
-/** Persistencia local (sustituye a AsyncStorage/Keychain). Sin cuentas: todo queda en el dispositivo. */
+/** Persistencia local: todo queda en el dispositivo. */
 const PREFIX = 'phonexa:';
 
 export function read<T>(key: string, fallback: T): T {

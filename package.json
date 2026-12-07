@@ -3,7 +3,7 @@
   "version": "2.0.0",
   "private": true,
   "type": "module",
-  "description": "PWA para aprender el alfabeto aeronáutico OTAN/OACI, pensada para estudiantes de aviación y control de tránsito aéreo. Offline-first, sin cuentas.",
+  "description": "PWA para aprender el alfabeto aeronáutico OTAN/OACI, pensada para estudiantes de aviación y control de tránsito aéreo. Funciona sin conexión.",
   "author": "Leonardo Martínez M.",
   "scripts": {
     "dev": "vite",

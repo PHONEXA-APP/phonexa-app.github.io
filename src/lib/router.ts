@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { flushSync } from 'react-dom';
 
 /**
  * Router mínimo basado en hash (#/aprender/3). Funciona en cualquier hosting estático
@@ -49,7 +50,14 @@ export function navigate(to: string, replace = false): void {
 export function useRoute(): Route {
   const [route, setRoute] = useState(() => parse(location.hash));
   useEffect(() => {
-    const onChange = () => setRoute(parse(location.hash));
+    const onChange = () => {
+      const next = parse(location.hash);
+      const swap = () => flushSync(() => setRoute(next));
+      // Transición suave entre pantallas cuando el navegador la soporta.
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (document.startViewTransition && !reduce) document.startViewTransition(swap);
+      else swap();
+    };
     window.addEventListener('hashchange', onChange);
     return () => window.removeEventListener('hashchange', onChange);
   }, []);

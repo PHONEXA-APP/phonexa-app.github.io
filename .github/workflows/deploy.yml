@@ -30,7 +30,6 @@ jobs:
         env:
           # Sitio de proyecto: https://<usuario>.github.io/<repo>/
           VITE_BASE: /${{ github.event.repository.name }}/
-          VITE_CARRNOTAURUS_URL: ${{ vars.CARRNOTAURUS_URL }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

@@ -1,8 +1,8 @@
 import { ALPHABET, type AlphabetCard } from '../data/alphabet';
 
 /**
- * Generador de preguntas en el cliente. Replica `getRandomQuiz()` del backend
- * (1 respuesta correcta + 3 distractores, orden aleatorio) sin depender de la red.
+ * Generador de preguntas en el dispositivo: 1 respuesta correcta + 3 distractores,
+ * en orden aleatorio y sin depender de la red.
  */
 export type QuestionKind = 'pronunciation' | 'letter' | 'listen';
 

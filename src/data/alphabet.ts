@@ -1,9 +1,8 @@
 /**
  * Alfabeto aeronáutico OTAN.
  *
- * Antes vivía en la base de datos del backend (`prisma/seed.ts` de BACKEND_PHONEXA) y se
- * descargaba con `GET /aeronautical-alphabet`. Ahora viaja dentro de la app: los íconos y
- * audios están en `public/alphabet/` y el service worker los precachea en la instalación.
+ * Viaja dentro de la app: los íconos y audios están en `public/alphabet/` y el service
+ * worker los precachea en la instalación.
  */
 export type AlphabetCard = {
   id: number;
