@@ -33,7 +33,7 @@ export function Layout({ route, children }: { route: Route; children: ReactNode 
       <header className="topbar">
         <div className="container topbar-inner">
           <a className="brand" href={href.home} aria-label="Phonexa, inicio">
-            <img src={`${base}favicon.svg`} alt="" width={28} height={28} />
+            <img src={`${base}brand/phonexa-icon.svg`} alt="" width={28} height={28} />
             Phonexa
           </a>
           <nav className="topnav" aria-label="Principal">
@@ -69,7 +69,7 @@ export function Layout({ route, children }: { route: Route; children: ReactNode 
             <div className="footer-grid">
               <div>
                 <a className="brand" href={href.home}>
-                  <img src={`${base}favicon.svg`} alt="" width={28} height={28} />
+                  <img src={`${base}brand/phonexa-icon.svg`} alt="" width={28} height={28} />
                   Phonexa
                 </a>
                 <p className="small">Veintiséis palabras para deletrear sin errores. Funciona sin conexión.</p>

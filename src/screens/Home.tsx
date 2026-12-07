@@ -72,7 +72,7 @@ export default function Home() {
 
         <div className="fan" style={{ marginTop: '2rem' }}>
           <span className="fan-caption">
-            <img src={`${base}favicon.svg`} alt="" />
+            <img src={`${base}favicon.svg`} alt="" width={18} height={18} />
             Aprender
           </span>
           <PhoneLearn />

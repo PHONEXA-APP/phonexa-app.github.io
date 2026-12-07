@@ -12,7 +12,7 @@ export default defineConfig({
     VitePWA({
       registerType: 'prompt',
       injectRegister: false,
-      includeAssets: ['favicon.svg', 'apple-touch-icon.png', 'brand/*.svg'],
+      includeAssets: ['favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'brand/*.svg'],
       manifest: {
         id: base,
         name: 'Phonexa · Alfabeto aeronáutico',
@@ -29,15 +29,15 @@ export default defineConfig({
         theme_color: '#00bf63',
         categories: ['education'],
         icons: [
-          { src: 'pwa-192.png', sizes: '192x192', type: 'image/png' },
-          { src: 'pwa-512.png', sizes: '512x512', type: 'image/png' },
-          { src: 'pwa-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+          { src: 'pwa-192x192.png', sizes: '192x192', type: 'image/png' },
+          { src: 'pwa-512x512.png', sizes: '512x512', type: 'image/png' },
+          { src: 'maskable-icon-512x512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ],
       },
       workbox: {
         // Todo el contenido (tarjetas, íconos, audios y fuentes) se precachea en la instalación:
         // la app no hace ninguna petición de red después de la primera visita.
-        globPatterns: ['**/*.{js,css,html,svg,png,mp3,woff2,webmanifest}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,ico,mp3,woff2,webmanifest}'],
         navigateFallback: 'index.html',
         cleanupOutdatedCaches: true,
         // Controla la página desde la primera visita, para que funcione offline sin recargar.

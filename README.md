@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="public/pwa-192.png" width="88" alt="Phonexa">
+<img src="public/pwa-192x192.png" width="88" alt="Phonexa">
 
 # PHONEXA · PWA
 
@@ -53,7 +53,6 @@ npm run dev       # servidor de desarrollo en http://localhost:5173
 | `npm run dev` | Servidor de desarrollo |
 | `npm run build` | Verificación de tipos + build de producción en `dist/` (incluye el service worker) |
 | `npm run preview` | Sirve `dist/` en `http://localhost:4173` para probar la instalación y el modo offline |
-| `npm run icons` | Regenera los PNG de la PWA desde `public/favicon.svg` (requiere Playwright) |
 
 ### Variables de entorno (opcionales)
 
@@ -81,10 +80,11 @@ Copia `.env.example` a `.env`:
 public/
   alphabet/icons/*.svg         # 26 pictogramas (antes servidos por el backend)
   alphabet/sounds/*.mp3        # 26 pronunciaciones
-  brand/                       # logo de Carrnotaurus
-  favicon.svg, pwa-*.png       # íconos de la PWA
+  brand/                       # logo de Phonexa (maestros SVG) y de Carrnotaurus
+  favicon.ico, favicon.svg     # favicon (versión de trazo grueso para tamaños pequeños)
+  pwa-*.png, maskable-*.png    # íconos de la PWA (círculo y maskable a sangre)
+  apple-touch-icon.png         # ícono de iOS
   _headers                     # caché del CDN
-scripts/generate-icons.mjs     # genera los PNG desde el SVG
 src/
   data/alphabet.ts             # las 26 tarjetas (antes en la base de datos)
   lib/                         # quiz, audio, router, progreso, instalación, almacenamiento
