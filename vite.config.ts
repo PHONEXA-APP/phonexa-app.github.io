@@ -26,7 +26,7 @@ export default defineConfig({
         display: 'standalone',
         orientation: 'portrait',
         background_color: '#ffffff',
-        theme_color: '#00bf63',
+        theme_color: '#ffffff',
         categories: ['education'],
         icons: [
           { src: 'pwa-192x192.png', sizes: '192x192', type: 'image/png' },

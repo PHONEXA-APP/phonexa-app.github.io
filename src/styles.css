@@ -40,7 +40,8 @@
   --safe-b: env(safe-area-inset-bottom, 0px);
   --pad: 1rem;
 
-  color-scheme: light;
+  /* Declarar «dark» evita que Chrome en Android oscurezca la página por su cuenta. */
+  color-scheme: light dark;
 }
 
 .dark {

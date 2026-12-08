@@ -17,6 +17,8 @@ function useTheme() {
     document.documentElement.classList.toggle('dark', dark);
     // La barra de la ventana (app instalada) y la del navegador móvil toman su color
     // de theme-color: debe seguir el tema elegido, no el del sistema.
+    const scheme = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
+    if (scheme) scheme.content = dark ? 'dark' : 'light dark';
     document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach(m => {
       m.content = dark ? '#0c0e11' : '#ffffff';
       m.removeAttribute('media');
