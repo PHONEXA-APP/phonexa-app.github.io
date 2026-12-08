@@ -1,5 +1,13 @@
 import type { ReactNode } from 'react';
 import { ALPHABET } from '../data/alphabet';
+import { IconCards, IconHome, IconInfo, IconTarget } from './Icons';
+
+const TABS = [
+  { t: 'Inicio', I: IconHome },
+  { t: 'Aprender', I: IconCards },
+  { t: 'Reto', I: IconTarget },
+  { t: 'Acerca', I: IconInfo },
+];
 
 /** Marco de teléfono con contenido de muestra: las «capturas» de la landing. */
 function Phone({ children, tab }: { children: ReactNode; tab: number }) {
@@ -12,9 +20,10 @@ function Phone({ children, tab }: { children: ReactNode; tab: number }) {
           <span>●●● ▮</span>
         </div>
         {children}
-        <div className="phone-tabs">
-          {['Inicio', 'Aprender', 'Reto', 'Acerca'].map((t, i) => (
+        <div className="phone-tabs glass">
+          {TABS.map(({ t, I }, i) => (
             <span key={t} className={i === tab ? 'on' : undefined}>
+              <I />
               {t}
             </span>
           ))}

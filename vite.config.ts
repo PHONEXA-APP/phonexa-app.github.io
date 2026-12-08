@@ -37,7 +37,7 @@ export default defineConfig({
       workbox: {
         // Todo el contenido (tarjetas, íconos, audios y fuentes) se precachea en la instalación:
         // la app no hace ninguna petición de red después de la primera visita.
-        globPatterns: ['**/*.{js,css,html,svg,png,ico,mp3,woff2,webmanifest}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,webp,ico,mp3,woff2,webmanifest}'],
         navigateFallback: 'index.html',
         cleanupOutdatedCaches: true,
         // Controla la página desde la primera visita, para que funcione offline sin recargar.

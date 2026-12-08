@@ -2759,3 +2759,265 @@ code {
     animation: none;
   }
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+ * Vidrio estilo iOS («Liquid Glass»): fondo translúcido con desenfoque y
+ * saturación, brillo especular arriba, borde de luz en degradado y sombra
+ * difusa. Se usa en la barra inferior, la cabecera y las maquetas.
+ * ═══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  --glass-bg: rgba(255, 255, 255, 0.56);
+  --glass-blur: blur(20px) saturate(190%) brightness(1.04);
+  --glass-hi: rgba(255, 255, 255, 0.95);
+  --glass-lo: rgba(255, 255, 255, 0.35);
+  --glass-hair: rgba(12, 14, 17, 0.07);
+  --glass-shadow: 0 12px 34px -12px rgba(12, 14, 17, 0.28), 0 2px 8px -3px rgba(12, 14, 17, 0.1);
+  --glass-shine: 0.9;
+  --glass-pill: rgba(12, 14, 17, 0.075);
+}
+
+.dark {
+  --glass-bg: rgba(30, 33, 38, 0.52);
+  --glass-blur: blur(20px) saturate(170%) brightness(0.92);
+  --glass-hi: rgba(255, 255, 255, 0.24);
+  --glass-lo: rgba(255, 255, 255, 0.06);
+  --glass-hair: rgba(255, 255, 255, 0.08);
+  --glass-shadow: 0 12px 34px -12px rgba(0, 0, 0, 0.7), 0 2px 8px -3px rgba(0, 0, 0, 0.4);
+  --glass-shine: 0.22;
+  --glass-pill: rgba(255, 255, 255, 0.12);
+}
+
+/* El elemento debe estar posicionado (fixed, sticky, absolute o relative). */
+.glass {
+  isolation: isolate;
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 0;
+  box-shadow:
+    inset 0 1px 0.5px var(--glass-hi),
+    inset 0 -1px 0.5px var(--glass-lo),
+    inset 0 0 0 0.5px var(--glass-hair),
+    var(--glass-shadow);
+}
+
+/* Reflejo especular: luz que entra por arriba a la izquierda. */
+.glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(130% 90% at 12% 0%, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0) 55%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0) 45%);
+  opacity: var(--glass-shine);
+}
+
+/* Borde de luz: brillante arriba-izquierda, tenue en el centro, rebote abajo-derecha. */
+.glass::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.95),
+    rgba(255, 255, 255, 0.2) 35%,
+    rgba(255, 255, 255, 0.05) 60%,
+    rgba(255, 255, 255, 0.55)
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: calc(0.25 + var(--glass-shine) * 0.75);
+}
+
+/* ─── Barra inferior del móvil: cápsula de vidrio como la de iOS 26 ─── */
+
+.tabbar.glass {
+  left: 0.9rem;
+  right: 0.9rem;
+  bottom: calc(0.7rem + var(--safe-b));
+  height: 4rem;
+  padding: 0.3rem;
+  gap: 0.15rem;
+  border-radius: 999px;
+}
+
+.tabbar.glass a {
+  border-radius: 999px;
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--fg);
+  gap: 0.1rem;
+  transition:
+    color 0.2s ease,
+    background-color 0.25s ease,
+    transform 0.2s var(--ease-out);
+}
+
+.tabbar.glass a svg {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+.tabbar.glass a[aria-current='page'] {
+  color: var(--green-ink);
+  background: var(--glass-pill);
+}
+
+.tabbar.glass a:active {
+  transform: scale(0.92);
+}
+
+/* ─── Cabecera: barra de vidrio a todo el ancho ─── */
+
+.topbar {
+  background: color-mix(in srgb, var(--bg) 62%, transparent);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: 0 0.5px 0 var(--glass-hair);
+}
+
+.icon-btn {
+  position: relative;
+  isolation: isolate;
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border-color: transparent;
+  box-shadow:
+    inset 0 1px 0.5px var(--glass-hi),
+    inset 0 -1px 0.5px var(--glass-lo),
+    inset 0 0 0 0.5px var(--glass-hair),
+    0 6px 16px -8px rgba(12, 14, 17, 0.25);
+}
+
+.icon-btn:hover:not(:disabled) {
+  border-color: transparent;
+  box-shadow:
+    inset 0 1px 0.5px var(--glass-hi),
+    inset 0 -1px 0.5px var(--glass-lo),
+    inset 0 0 0 0.5px var(--line-strong),
+    0 8px 20px -8px rgba(12, 14, 17, 0.3);
+}
+
+/* Píldoras sobre el degradado verde: vidrio claro. */
+.pill-glass {
+  position: relative;
+  background: rgba(255, 255, 255, 0.16);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  backdrop-filter: blur(12px) saturate(160%);
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.7),
+    inset 0 -1px 0.5px rgba(255, 255, 255, 0.15),
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.25);
+}
+
+/* ─── Maquetas: barra de pestañas flotante con íconos ─── */
+
+.phone-screen {
+  padding-bottom: 2.75rem;
+}
+
+.phone-tabs.glass {
+  position: absolute;
+  left: 0.45rem;
+  right: 0.45rem;
+  bottom: 0.5rem;
+  margin: 0;
+  height: 2.35rem;
+  padding: 0.18rem;
+  gap: 0.1rem;
+  border-radius: 999px;
+  font-size: 0.4rem;
+  font-weight: 500;
+  color: var(--fg);
+  --glass-shadow: 0 6px 16px -8px rgba(12, 14, 17, 0.3);
+}
+
+.phone-tabs.glass span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.08rem;
+  padding: 0;
+  border-radius: 999px;
+}
+
+.phone-tabs.glass svg {
+  width: 0.78rem;
+  height: 0.78rem;
+  stroke-width: 2;
+}
+
+.phone-tabs.glass .on {
+  background: var(--glass-pill);
+  color: var(--green-ink);
+}
+
+/* ─── Hero: texto centrado junto al teléfono (sin hueco al empezar el scroll) ─── */
+
+.deck-label {
+  top: var(--y, 0px);
+}
+
+.deck-card {
+  top: calc(var(--y, 0px) + 34px);
+}
+
+.deck-count {
+  top: calc(var(--y, 0px) + 34px + var(--ch, 524px) + 10px);
+  bottom: auto;
+}
+
+@media (min-width: 960px) {
+  .deck-cap {
+    align-self: center;
+  }
+}
+
+/* ─── Equipo: fotos ─── */
+
+img.avatar {
+  object-fit: cover;
+  padding: 0;
+  box-shadow:
+    0 0 0 2px var(--bg),
+    0 0 0 3.5px var(--green);
+}
+
+.team-photo {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 999px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.faces {
+  display: inline-flex;
+  vertical-align: middle;
+  margin-right: 0.5rem;
+}
+
+.faces img {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 999px;
+  object-fit: cover;
+  box-shadow: 0 0 0 2px var(--bg);
+}
+
+.faces img + img {
+  margin-left: -0.45rem;
+}

@@ -79,6 +79,9 @@ export function Deck({ hero }: { hero: ReactNode }) {
     const fit = ch / PHONE_H;
     const cw = PHONE_W * fit;
     const span = Math.max(0, Math.min(sr.width - cw, cw * 1.45));
+    // Centra verticalmente etiqueta + teléfono + contador dentro del escenario.
+    const y = Math.max(0, (sr.height - (lab + ch + cnt)) / 2);
+    stage.style.setProperty('--y', `${y}px`);
     const outx = cw + (innerWidth - sr.right) + 80;
     stage.style.setProperty('--fit', fit.toFixed(4));
     stage.style.setProperty('--cw', `${cw}px`);

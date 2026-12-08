@@ -91,7 +91,12 @@ export function Layout({ route, children }: { route: Route; children: ReactNode 
               </div>
             </div>
             <div className="footer-bottom">
-              <span>
+              <span className="credits">
+                <span className="faces" aria-hidden="true">
+                  {[AUTHOR, ...COLLABORATORS].map(person => (
+                    <img key={person.photo} src={person.photo} alt="" width={24} height={24} />
+                  ))}
+                </span>
                 Diseñado y desarrollado por{' '}
                 <a href={AUTHOR.github} target="_blank" rel="noreferrer">{AUTHOR.name}</a>, con la colaboración de{' '}
                 {COLLABORATORS.map((c, i) => (
@@ -107,7 +112,7 @@ export function Layout({ route, children }: { route: Route; children: ReactNode 
         </footer>
       )}
 
-      <nav className="tabbar" aria-label="Principal">
+      <nav className="tabbar glass" aria-label="Principal">
         {NAV.map(({ to, label, match, Icon }) => (
           <a key={to} href={to} aria-current={match.includes(route.name) ? 'page' : undefined}>
             <Icon />

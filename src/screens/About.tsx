@@ -124,11 +124,9 @@ export default function About() {
         </h2>
         <div>
           <div className="author" data-reveal>
-            <span className="avatar" aria-hidden="true">
-              {AUTHOR.initials}
-            </span>
+            <img className="avatar" src={AUTHOR.photo} alt={`Foto de ${AUTHOR.name}`} width={56} height={56} />
             <div>
-              <b>{AUTHOR.name}</b>
+              <b>{AUTHOR.title}</b>
               <span>{AUTHOR.role} · diseño y desarrollo</span>
             </div>
             <div className="actions" style={{ marginLeft: 'auto' }}>
@@ -149,12 +147,10 @@ export default function About() {
               {COLLABORATORS.map((c, n) => (
                 <li key={c.handle} data-reveal style={i(n + 1)}>
                   <a className="team-row" href={c.url} target="_blank" rel="noreferrer">
-                    <span className="row-dot" aria-hidden="true">
-                      {c.handle.replace(/^Ing/, '').charAt(0)}
-                    </span>
+                    <img className="team-photo" src={c.photo} alt={`Foto de ${c.name}`} width={44} height={44} />
                     <span>
-                      <b>@{c.handle}</b>
-                      <span className="rs">Colaboró en el desarrollo de Phonexa</span>
+                      <b>{c.name}</b>
+                      <span className="rs">@{c.handle} · colaboró en el desarrollo de Phonexa</span>
                     </span>
                     <IconGithub className="team-gh" />
                   </a>
