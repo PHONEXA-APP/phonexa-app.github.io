@@ -1,0 +1,8 @@
+# Configuración para Netlify (https://phonexa.netlify.app).
+# En Netlify la app vive en la raíz, así que VITE_BASE se queda en «/».
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
