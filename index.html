@@ -21,6 +21,10 @@
           var t = localStorage.getItem('phonexa:theme');
           var dark = t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
           if (dark) document.documentElement.classList.add('dark');
+          document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) {
+            m.content = dark ? '#0c0e11' : '#ffffff';
+            m.removeAttribute('media');
+          });
         } catch (e) {}
       })();
     </script>
