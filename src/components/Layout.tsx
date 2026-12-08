@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { href, type Route } from '../lib/router';
 import { AUTHOR, COLLABORATORS } from '../config';
+import { InstallButton, useInstalled } from './Install';
 import { IconCards, IconHome, IconInfo, IconMoon, IconSun, IconTarget } from './Icons';
 
 const NAV = [
@@ -25,6 +26,7 @@ function useTheme() {
 
 export function Layout({ route, children }: { route: Route; children: ReactNode }) {
   const [dark, toggle] = useTheme();
+  const installed = useInstalled();
   const base = import.meta.env.BASE_URL;
   const isApp = route.name === 'learn' || route.name === 'quiz' || route.name === 'result';
 
@@ -52,9 +54,13 @@ export function Layout({ route, children }: { route: Route; children: ReactNode 
             >
               {dark ? <IconSun /> : <IconMoon />}
             </button>
-            <a className="btn btn-primary btn-sm" href={href.quiz()}>
-              Hacer un reto
-            </a>
+            {installed ? (
+              <a className="btn btn-primary btn-sm" href={href.quiz()}>
+                Hacer un reto
+              </a>
+            ) : (
+              <InstallButton className="btn btn-primary btn-sm">Descargar app</InstallButton>
+            )}
           </div>
         </div>
       </header>
@@ -112,7 +118,7 @@ export function Layout({ route, children }: { route: Route; children: ReactNode 
         </footer>
       )}
 
-      <nav className="tabbar glass" aria-label="Principal">
+      <nav className="tabbar" aria-label="Principal">
         {NAV.map(({ to, label, match, Icon }) => (
           <a key={to} href={to} aria-current={match.includes(route.name) ? 'page' : undefined}>
             <Icon />

@@ -128,46 +128,70 @@ export default function Quiz({ resume }: { resume: boolean }) {
   });
 
   if (phase === 'continue') {
+    const best = prevBest.current;
+    const record = streak > best;
+    const goal = Math.min(15, Math.max(5, best + 1, streak));
+    const left = continueLeft / CONTINUE_SECONDS;
     return (
       <div className="screen app">
-        <section className="grad-card payday" aria-live="polite">
+        <section className="grad-card streak" aria-live="polite">
+          <IconFlame className="streak-mark" />
           <div className="grad-top">
             <span className="pill pill-glass">
               <IconCheck /> ¡Correcto!
             </span>
-            <span className="num" role="timer" aria-label={`${continueLeft} segundos para guardar automáticamente`}>
-              {continueLeft} s
+            <span className="ring gl num" role="timer" aria-label={`${continueLeft} segundos para guardar automáticamente`}>
+              <svg viewBox="0 0 36 36" aria-hidden="true">
+                <circle cx="18" cy="18" r="15" />
+                <circle cx="18" cy="18" r="15" style={{ strokeDashoffset: 94.25 * (1 - left) }} />
+              </svg>
+              <b>{continueLeft}</b>
             </span>
           </div>
-          <div className="big">
+
+          <div className="streak-num">
+            <span className="flame gl" aria-hidden="true">
+              <IconFlame />
+            </span>
             <b className="num">{streak}</b>
             <span>{streak === 1 ? 'acierto' : 'seguidas'}</span>
           </div>
-          <div className="inner">
-            <div className="inner-stats">
-              <div>
-                <b className="num">{streak}</b>
-                <span>Racha</span>
-              </div>
-              <div>
-                <b className="num">{Math.max(progress.best, streak)}</b>
-                <span>Mejor</span>
-              </div>
-              <div>
-                <b className="num">{continueLeft}s</b>
-                <span>Para guardar</span>
-              </div>
+
+          <div className="segs" aria-hidden="true">
+            {Array.from({ length: goal }, (_, i) => (
+              <i key={i} className={i < streak ? 'on' : undefined} style={{ ['--i' as string]: i }} />
+            ))}
+          </div>
+          <p className="streak-note">
+            {record
+              ? best > 0
+                ? `¡Nuevo récord! Superaste tu mejor racha de ${best}.`
+                : '¡Primera racha! Cada acierto la hace crecer.'
+              : `Te ${best + 1 - streak === 1 ? 'falta 1' : `faltan ${best + 1 - streak}`} para superar tu récord de ${best}.`}
+          </p>
+
+          <div className="streak-stats gl">
+            <div>
+              <b className="num">{streak}</b>
+              <span>Racha</span>
             </div>
-            <div className="grad-bar" style={{ background: 'rgba(12,14,17,.08)', marginTop: '0.85rem' }}>
-              <i style={{ width: `${(continueLeft / CONTINUE_SECONDS) * 100}%`, background: '#0a4c40', transition: 'width 1s linear' }} />
+            <div>
+              <b className="num">{Math.max(best, streak)}</b>
+              <span>Mejor</span>
+            </div>
+            <div>
+              <b className="num">{progress.games}</b>
+              <span>Retos</span>
             </div>
           </div>
-          <p className="msg">¿Sigues con la siguiente pregunta? Si no eliges, tu racha se guarda sola.</p>
+
           <div className="foot">
+            <p className="msg">¿Sigues con la siguiente pregunta?</p>
+            <p className="sub">Si no eliges en {continueLeft} s, tu racha se guarda sola.</p>
             <button type="button" className="btn btn-white btn-block" onClick={next} autoFocus>
               Sí, continuar
             </button>
-            <button type="button" className="link" onClick={() => finish('saved', streak)}>
+            <button type="button" className="btn btn-glass btn-block gl" onClick={() => finish('saved', streak)}>
               Guardar y salir
             </button>
           </div>

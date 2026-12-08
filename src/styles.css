@@ -441,7 +441,8 @@ code {
 }
 
 .top-actions .btn {
-  display: none;
+  min-height: 2.35rem;
+  padding: 0 0.95rem;
 }
 
 @media (min-width: 768px) {
@@ -452,7 +453,8 @@ code {
     margin-left: 0;
   }
   .top-actions .btn {
-    display: inline-flex;
+    min-height: 2.5rem;
+    padding: 0 1.1rem;
   }
 }
 
@@ -1139,10 +1141,6 @@ code {
   color: var(--green-ink);
 }
 
-.pill-glass {
-  background: rgba(255, 255, 255, 0.2);
-  color: #fff;
-}
 
 /* Tarjeta protagonista en degradado */
 
@@ -1207,7 +1205,6 @@ code {
   width: 4.75rem;
   height: 4.75rem;
   border-radius: 1.35rem;
-  background: rgba(255, 255, 255, 0.16);
   flex-shrink: 0;
 }
 
@@ -1660,86 +1657,6 @@ code {
 
 .feedback.bad {
   color: var(--bad);
-}
-
-/* Pantalla «¿continuar?» estilo Payday: todo en degradado */
-
-.payday {
-  min-height: min(38rem, calc(100svh - 10rem));
-  display: flex;
-  flex-direction: column;
-  padding: 1.25rem;
-  border-radius: 2rem;
-}
-
-.payday .big {
-  display: flex;
-  align-items: baseline;
-  gap: 0.6rem;
-  margin-top: 1.5rem;
-}
-
-.payday .big b {
-  font-weight: 400;
-  font-size: clamp(6rem, 30vw, 8.5rem);
-  line-height: 0.8;
-  letter-spacing: -0.06em;
-}
-
-.payday .big span {
-  font-size: 1.6rem;
-  letter-spacing: -0.04em;
-}
-
-.payday .inner {
-  margin-top: 1.5rem;
-  padding: 1rem;
-  border-radius: 1.25rem;
-  background: rgba(255, 255, 255, 0.95);
-  color: #0c0e11;
-}
-
-.inner-stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-}
-
-.inner-stats div + div {
-  border-left: 1px solid rgba(12, 14, 17, 0.1);
-  padding-left: 0.85rem;
-}
-
-.inner-stats b {
-  display: block;
-  font-weight: 400;
-  font-size: 1.5rem;
-  letter-spacing: -0.04em;
-}
-
-.inner-stats span {
-  font-size: 0.75rem;
-  color: #5c6168;
-}
-
-.payday .msg {
-  margin-top: 1.25rem;
-  font-size: 1.35rem;
-  letter-spacing: -0.03em;
-  line-height: 1.15;
-}
-
-.payday .foot {
-  margin-top: auto;
-  padding-top: 1.5rem;
-  display: grid;
-  gap: 0.75rem;
-  text-align: center;
-}
-
-.payday .link {
-  color: #fff;
-  justify-content: center;
-  font-size: 0.875rem;
 }
 
 /* Resultado */
@@ -2761,208 +2678,649 @@ code {
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
- * Vidrio estilo iOS («Liquid Glass»): fondo translúcido con desenfoque y
- * saturación, brillo especular arriba, borde de luz en degradado y sombra
- * difusa. Se usa en la barra inferior, la cabecera y las maquetas.
+ * Vidrio estilo iOS sobre las tarjetas verdes («Liquid Glass»): tinte blanco
+ * translúcido con desenfoque y saturación, brillo especular arriba a la
+ * izquierda, filo de luz superior, rebote inferior y sombra verde suave.
  * ═══════════════════════════════════════════════════════════════════════════ */
 
-:root {
-  --glass-bg: rgba(255, 255, 255, 0.56);
-  --glass-blur: blur(20px) saturate(190%) brightness(1.04);
-  --glass-hi: rgba(255, 255, 255, 0.95);
-  --glass-lo: rgba(255, 255, 255, 0.35);
-  --glass-hair: rgba(12, 14, 17, 0.07);
-  --glass-shadow: 0 12px 34px -12px rgba(12, 14, 17, 0.28), 0 2px 8px -3px rgba(12, 14, 17, 0.1);
-  --glass-shine: 0.9;
-  --glass-pill: rgba(12, 14, 17, 0.075);
-}
-
-.dark {
-  --glass-bg: rgba(30, 33, 38, 0.52);
-  --glass-blur: blur(20px) saturate(170%) brightness(0.92);
-  --glass-hi: rgba(255, 255, 255, 0.24);
-  --glass-lo: rgba(255, 255, 255, 0.06);
-  --glass-hair: rgba(255, 255, 255, 0.08);
-  --glass-shadow: 0 12px 34px -12px rgba(0, 0, 0, 0.7), 0 2px 8px -3px rgba(0, 0, 0, 0.4);
-  --glass-shine: 0.22;
-  --glass-pill: rgba(255, 255, 255, 0.12);
-}
-
-/* El elemento debe estar posicionado (fixed, sticky, absolute o relative). */
-.glass {
-  isolation: isolate;
-  background: var(--glass-bg);
-  -webkit-backdrop-filter: var(--glass-blur);
-  backdrop-filter: var(--glass-blur);
-  border: 0;
-  box-shadow:
-    inset 0 1px 0.5px var(--glass-hi),
-    inset 0 -1px 0.5px var(--glass-lo),
-    inset 0 0 0 0.5px var(--glass-hair),
-    var(--glass-shadow);
-}
-
-/* Reflejo especular: luz que entra por arriba a la izquierda. */
-.glass::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  pointer-events: none;
+.gl,
+.pill-glass,
+.grad-icon {
+  position: relative;
+  color: #fff;
   background:
-    radial-gradient(130% 90% at 12% 0%, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0) 55%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0) 45%);
-  opacity: var(--glass-shine);
-}
-
-/* Borde de luz: brillante arriba-izquierda, tenue en el centro, rebote abajo-derecha. */
-.glass::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  pointer-events: none;
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.95),
-    rgba(255, 255, 255, 0.2) 35%,
-    rgba(255, 255, 255, 0.05) 60%,
-    rgba(255, 255, 255, 0.55)
-  );
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  opacity: calc(0.25 + var(--glass-shine) * 0.75);
-}
-
-/* ─── Barra inferior del móvil: cápsula de vidrio como la de iOS 26 ─── */
-
-.tabbar.glass {
-  left: 0.9rem;
-  right: 0.9rem;
-  bottom: calc(0.7rem + var(--safe-b));
-  height: 4rem;
-  padding: 0.3rem;
-  gap: 0.15rem;
-  border-radius: 999px;
-}
-
-.tabbar.glass a {
-  border-radius: 999px;
-  font-size: 0.66rem;
-  font-weight: 500;
-  letter-spacing: 0;
-  color: var(--fg);
-  gap: 0.1rem;
-  transition:
-    color 0.2s ease,
-    background-color 0.25s ease,
-    transform 0.2s var(--ease-out);
-}
-
-.tabbar.glass a svg {
-  width: 1.4rem;
-  height: 1.4rem;
-}
-
-.tabbar.glass a[aria-current='page'] {
-  color: var(--green-ink);
-  background: var(--glass-pill);
-}
-
-.tabbar.glass a:active {
-  transform: scale(0.92);
-}
-
-/* ─── Cabecera: barra de vidrio a todo el ancho ─── */
-
-.topbar {
-  background: color-mix(in srgb, var(--bg) 62%, transparent);
-  -webkit-backdrop-filter: var(--glass-blur);
-  backdrop-filter: var(--glass-blur);
-  box-shadow: 0 0.5px 0 var(--glass-hair);
-}
-
-.icon-btn {
-  position: relative;
-  isolation: isolate;
-  background: var(--glass-bg);
-  -webkit-backdrop-filter: var(--glass-blur);
-  backdrop-filter: var(--glass-blur);
-  border-color: transparent;
+    radial-gradient(120% 140% at 0% 0%, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0) 52%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.09) 100%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
   box-shadow:
-    inset 0 1px 0.5px var(--glass-hi),
-    inset 0 -1px 0.5px var(--glass-lo),
-    inset 0 0 0 0.5px var(--glass-hair),
-    0 6px 16px -8px rgba(12, 14, 17, 0.25);
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.75),
+    inset 0 -1px 0.5px rgba(255, 255, 255, 0.16),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.16),
+    0 8px 18px -10px rgba(3, 38, 22, 0.55);
+  text-shadow: 0 1px 1.5px rgba(3, 38, 22, 0.2);
 }
 
-.icon-btn:hover:not(:disabled) {
-  border-color: transparent;
-  box-shadow:
-    inset 0 1px 0.5px var(--glass-hi),
-    inset 0 -1px 0.5px var(--glass-lo),
-    inset 0 0 0 0.5px var(--line-strong),
-    0 8px 20px -8px rgba(12, 14, 17, 0.3);
-}
-
-/* Píldoras sobre el degradado verde: vidrio claro. */
 .pill-glass {
-  position: relative;
-  background: rgba(255, 255, 255, 0.16);
-  -webkit-backdrop-filter: blur(12px) saturate(160%);
-  backdrop-filter: blur(12px) saturate(160%);
-  box-shadow:
-    inset 0 1px 0.5px rgba(255, 255, 255, 0.7),
-    inset 0 -1px 0.5px rgba(255, 255, 255, 0.15),
-    inset 0 0 0 0.5px rgba(255, 255, 255, 0.25);
-}
-
-/* ─── Maquetas: barra de pestañas flotante con íconos ─── */
-
-.phone-screen {
-  padding-bottom: 2.75rem;
-}
-
-.phone-tabs.glass {
-  position: absolute;
-  left: 0.45rem;
-  right: 0.45rem;
-  bottom: 0.5rem;
-  margin: 0;
-  height: 2.35rem;
-  padding: 0.18rem;
-  gap: 0.1rem;
-  border-radius: 999px;
-  font-size: 0.4rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
   font-weight: 500;
-  color: var(--fg);
-  --glass-shadow: 0 6px 16px -8px rgba(12, 14, 17, 0.3);
 }
 
-.phone-tabs.glass span {
+.pill-glass svg {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+.grad-icon img {
+  filter: brightness(0) invert(1) drop-shadow(0 1px 1px rgba(3, 38, 22, 0.25));
+}
+
+/* ─── Barra de las maquetas: con íconos ─── */
+
+.phone-tabs span {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 0.08rem;
-  padding: 0;
-  border-radius: 999px;
+  gap: 0.1rem;
+  padding: 0.28rem 0 0.22rem;
 }
 
-.phone-tabs.glass svg {
-  width: 0.78rem;
-  height: 0.78rem;
+.phone-tabs svg {
+  width: 0.8rem;
+  height: 0.8rem;
   stroke-width: 2;
 }
 
-.phone-tabs.glass .on {
-  background: var(--glass-pill);
+/* ─── Detalles de las tarjetas en las maquetas ─── */
+
+.m-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.3rem;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.m-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.16rem 0.45rem;
+  border-radius: 99px;
+  font-size: 0.52rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.m-chip svg {
+  width: 0.62rem;
+  height: 0.62rem;
+  stroke-width: 2.2;
+}
+
+.m-main {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.4rem;
+  margin: 0.55rem 0 0.6rem;
+}
+
+.m-letter {
+  font-size: 3rem;
+  line-height: 0.85;
+  letter-spacing: -0.06em;
+}
+
+.m-word {
+  font-size: 1.05rem;
+  letter-spacing: -0.04em;
+  margin-top: 0.25rem;
+}
+
+.m-word-lg {
+  font-size: 2.1rem;
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+}
+
+.m-icon {
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 0.7rem;
+  flex-shrink: 0;
+}
+
+.m-icon img {
+  width: 1.15rem;
+  height: 1.15rem;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+
+.m-bar {
+  height: 0.3rem;
+  border-radius: 99px;
+  overflow: hidden;
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.5),
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.18);
+}
+
+.m-bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #fff;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.7);
+}
+
+.m-foot {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.3rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* ─── Botón de vidrio sobre verde ─── */
+
+.btn-glass {
+  border: 0;
+  font-weight: 500;
+}
+
+.btn-glass:hover {
+  background:
+    radial-gradient(120% 140% at 0% 0%, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0) 52%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0.14) 100%);
+}
+
+/* ═══ Pantalla de racha ═══ */
+
+.streak {
+  min-height: min(40rem, calc(100svh - 9rem));
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem;
+  border-radius: 2rem;
+}
+
+/* Llama gigante de fondo, como marca de agua. */
+.streak-mark {
+  position: absolute !important;
+  z-index: 0 !important;
+  right: -3.5rem;
+  bottom: 4rem;
+  width: 17rem;
+  height: 17rem;
+  color: rgba(255, 255, 255, 0.08);
+  stroke-width: 1.2;
+  pointer-events: none;
+}
+
+/* Temporizador circular de vidrio. */
+.ring {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 999px;
+}
+
+.ring svg {
+  position: absolute;
+  inset: 0.2rem;
+  width: calc(100% - 0.4rem);
+  height: calc(100% - 0.4rem);
+  rotate: -90deg;
+  fill: none;
+  stroke-width: 2.6;
+}
+
+.ring circle:first-child {
+  stroke: rgba(255, 255, 255, 0.22);
+}
+
+.ring circle:last-child {
+  stroke: #fff;
+  stroke-linecap: round;
+  stroke-dasharray: 94.25;
+  transition: stroke-dashoffset 1s linear;
+}
+
+.ring b {
+  font-weight: 500;
+  font-size: 0.875rem;
+}
+
+.streak-num {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.6rem;
+  margin-top: 2rem;
+}
+
+.flame {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 1.1rem;
+  align-self: center;
+  animation: flame-pop 0.6s var(--ease-out) both;
+}
+
+.flame svg {
+  width: 1.75rem;
+  height: 1.75rem;
+  fill: rgba(255, 255, 255, 0.95);
+  stroke: none;
+  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.55));
+  animation: flicker 2.4s ease-in-out infinite;
+}
+
+@keyframes flame-pop {
+  from {
+    transform: scale(0.6) rotate(-8deg);
+    opacity: 0;
+  }
+}
+
+@keyframes flicker {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08) translateY(-1px);
+  }
+}
+
+.streak-num b {
+  font-weight: 400;
+  font-size: clamp(6rem, 28vw, 8.5rem);
+  line-height: 0.78;
+  letter-spacing: -0.065em;
+  animation: line-in 0.6s var(--ease-out) both;
+}
+
+.streak-num > span:last-child {
+  font-size: 1.5rem;
+  letter-spacing: -0.04em;
+  color: rgba(255, 255, 255, 0.85);
+  padding-bottom: 0.15rem;
+}
+
+/* Segmentos hacia el récord: se encienden uno a uno. */
+.segs {
+  display: flex;
+  gap: 0.3rem;
+  margin-top: 1.75rem;
+}
+
+.segs i {
+  flex: 1;
+  height: 0.45rem;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.25);
+}
+
+.segs i.on {
+  background: #fff;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.55);
+  animation: seg-on 0.4s var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 45ms + 0.2s);
+}
+
+@keyframes seg-on {
+  from {
+    background: rgba(255, 255, 255, 0.18);
+    box-shadow: none;
+    transform: scaleY(0.6);
+  }
+}
+
+.streak-note {
+  margin-top: 0.7rem;
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.streak-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 1.5rem;
+  padding: 0.9rem 0.25rem;
+  border-radius: 1.35rem;
+}
+
+.streak-stats div {
+  padding: 0 0.85rem;
+}
+
+.streak-stats div + div {
+  border-left: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.streak-stats b {
+  display: block;
+  font-weight: 400;
+  font-size: 1.6rem;
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+}
+
+.streak-stats span {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.streak .foot {
+  margin-top: auto;
+  padding-top: 1.75rem;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.streak .msg {
+  font-size: 1.4rem;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+
+.streak .sub {
+  font-size: 0.8125rem;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 0.4rem;
+}
+
+/* Racha en miniatura (maqueta). */
+.m-streak {
+  position: relative;
+  overflow: hidden;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin: 0.3rem 0 0.4rem;
+}
+
+.m-streak > * {
+  position: relative;
+}
+
+.m-streak-mark {
+  position: absolute !important;
+  right: -1.6rem;
+  bottom: 2.2rem;
+  width: 8rem;
+  height: 8rem;
+  color: rgba(255, 255, 255, 0.08);
+  stroke-width: 1.2;
+}
+
+.m-ring {
+  display: grid;
+  place-items: center;
+  width: 1.45rem;
+  height: 1.45rem;
+  border-radius: 99px;
+  font-size: 0.48rem;
+}
+
+.m-ring svg {
+  position: absolute;
+  inset: 0.1rem;
+  width: calc(100% - 0.2rem);
+  height: calc(100% - 0.2rem);
+  rotate: -90deg;
+  fill: none;
+  stroke-width: 3;
+}
+
+.m-ring circle:first-child {
+  stroke: rgba(255, 255, 255, 0.22);
+}
+
+.m-ring circle:last-child {
+  stroke: #fff;
+  stroke-linecap: round;
+  stroke-dasharray: 94.2;
+}
+
+.m-streak-num {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.3rem;
+  margin-top: 0.85rem;
+}
+
+.m-flame {
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 0.5rem;
+  align-self: center;
+}
+
+.m-flame svg {
+  width: 0.85rem;
+  height: 0.85rem;
+  fill: #fff;
+  stroke: none;
+}
+
+.m-streak-num b {
+  font-weight: 400;
+  font-size: 3.4rem;
+  line-height: 0.78;
+  letter-spacing: -0.065em;
+}
+
+.m-streak-num span:last-child {
+  font-size: 0.8rem;
+  letter-spacing: -0.03em;
+}
+
+.m-segs {
+  display: flex;
+  gap: 0.12rem;
+  margin-top: 0.75rem;
+}
+
+.m-segs i {
+  flex: 1;
+  height: 0.2rem;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.m-segs i.on {
+  background: #fff;
+}
+
+.m-note {
+  margin-top: 0.3rem;
+  font-size: 0.5rem;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.m-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 0.6rem;
+  padding: 0.4rem 0.1rem;
+  border-radius: 0.7rem;
+}
+
+.m-stats div {
+  padding: 0 0.35rem;
+}
+
+.m-stats div + div {
+  border-left: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.m-stats b {
+  display: block;
+  font-weight: 400;
+  font-size: 0.85rem;
+  letter-spacing: -0.04em;
+}
+
+.m-stats span {
+  font-size: 0.45rem;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.m-btn {
+  margin-top: 0.3rem;
+  padding: 0.42rem;
+  border-radius: 99px;
+  text-align: center;
+  font-weight: 500;
+  background: #fff;
+  color: #0c0e11;
+}
+
+.m-stats + .m-btn {
+  margin-top: auto;
+}
+
+.m-btn.gl {
+  color: #fff;
+  background:
+    radial-gradient(120% 140% at 0% 0%, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0) 52%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.09) 100%);
+}
+
+/* ═══ Hoja «Descarga Phonexa» ═══ */
+
+.install-sheet {
+  width: min(26rem, calc(100% - 1.5rem));
+  max-height: calc(100svh - 2rem);
+  padding: 0;
+  border: 0;
+  border-radius: 1.75rem;
+  background: var(--bg);
+  color: var(--fg);
+  box-shadow:
+    0 40px 90px -30px rgba(12, 14, 17, 0.55),
+    0 0 0 1px var(--line);
+  opacity: 0;
+  transform: translate3d(0, 16px, 0) scale(0.97);
+  transition:
+    opacity 0.25s ease,
+    transform 0.4s var(--ease-out),
+    overlay 0.4s allow-discrete,
+    display 0.4s allow-discrete;
+}
+
+.install-sheet[open] {
+  opacity: 1;
+  transform: none;
+}
+
+@starting-style {
+  .install-sheet[open] {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0) scale(0.97);
+  }
+}
+
+.install-sheet::backdrop {
+  background: rgba(12, 14, 17, 0.35);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.install-body {
+  position: relative;
+  padding: 1.75rem 1.5rem 1.5rem;
+}
+
+.install-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.install-close svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.install-icon {
+  width: 4rem;
+  height: 4rem;
+  border-radius: 22.5%;
+  box-shadow: 0 14px 28px -16px rgba(12, 14, 17, 0.45);
+}
+
+.install-body h2 {
+  margin-top: 1rem;
+  font-size: 1.75rem;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+}
+
+.install-body > .small {
+  margin-top: 0.4rem;
+}
+
+.install-where {
+  margin-top: 1.5rem;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.install-steps {
+  list-style: none;
+  margin: 0.6rem 0 1.5rem;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.install-steps li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0.85rem;
+  border-radius: 1rem;
+  background: var(--surface);
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+
+.install-steps b {
+  font-weight: 500;
+}
+
+.install-steps .n {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 999px;
+  background: var(--green-tint);
   color: var(--green-ink);
+  font-size: 0.8125rem;
+  font-weight: 600;
 }
 
 /* ─── Hero: texto centrado junto al teléfono (sin hueco al empezar el scroll) ─── */

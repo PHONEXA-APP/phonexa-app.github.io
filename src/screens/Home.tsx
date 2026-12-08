@@ -3,11 +3,11 @@ import { ALPHABET } from '../data/alphabet';
 import { href } from '../lib/router';
 import { play } from '../lib/audio';
 import { useProgress } from '../lib/progress';
-import { useInstallPrompt } from '../lib/install';
 import { useReveal, useViewProgress } from '../lib/motion';
-import { IconArrowRight, IconDownload, IconPlay } from '../components/Icons';
+import { IconArrowRight, IconPlay } from '../components/Icons';
 import { PhoneHome, PhoneLearn, PhoneQuiz, PhoneStreak } from '../components/Phones';
 import { Deck } from '../components/Deck';
+import { InstallButton } from '../components/Install';
 import { Collapse, SpellRow, Strike } from '../components/Scroll';
 
 const FAQ = [
@@ -52,7 +52,6 @@ const i = (n: number) => ({ '--i': n }) as CSSProperties;
 
 export default function Home() {
   const { progress } = useProgress();
-  const { canInstall, install } = useInstallPrompt();
   const [spell, setSpell] = useState(() => Math.floor(Math.random() * ALPHABET.length));
   const card = ALPHABET[spell];
   const page = useReveal<HTMLDivElement>();
@@ -85,9 +84,9 @@ export default function Home() {
                 <a className="btn btn-primary" href={href.learn()}>
                   Empezar a aprender
                 </a>
-                <a className="link" href={href.quiz()}>
-                  Hacer un reto
-                </a>
+                <InstallButton className="link" icon={false}>
+                  Descargar la app
+                </InstallButton>
               </div>
             </div>
           </>
@@ -250,11 +249,9 @@ export default function Home() {
               </li>
             ))}
           </ul>
-          {canInstall && (
-            <button type="button" className="btn btn-primary" style={{ marginTop: '1.75rem' }} onClick={install}>
-              <IconDownload /> Instalar app
-            </button>
-          )}
+          <div style={{ marginTop: '1.75rem' }}>
+            <InstallButton />
+          </div>
         </div>
         <div className="drift" ref={driftRef}>
           <div className="drift-up">
@@ -311,12 +308,8 @@ export default function Home() {
         <div className="final-row">
           <p className="small">Gratis. Funciona en Android, iPhone y escritorio.</p>
           <div className="actions">
-            {canInstall && (
-              <button type="button" className="btn btn-primary" onClick={install}>
-                <IconDownload /> Instalar app
-              </button>
-            )}
-            <a className={`btn ${canInstall ? 'btn-outline' : 'btn-primary'}`} href={href.learn()}>
+            <InstallButton />
+            <a className="btn btn-outline" href={href.learn()}>
               Empezar a aprender
             </a>
             <a className="link" href={href.about}>
