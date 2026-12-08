@@ -93,7 +93,7 @@ export default function About() {
 
       <section className="section split" style={{ paddingTop: 0 }}>
         <h2 className="title-md" data-reveal>
-          Decisiones técnicas. <span className="soft">Y por qué.</span>
+          Cómo está hecha.
         </h2>
         <ul className="lines">
           {DECISIONS.map((d, n) => (
@@ -107,7 +107,7 @@ export default function About() {
 
       <section className="section split" style={{ paddingTop: 0 }}>
         <h2 className="title-md" data-reveal>
-          Stack. <span className="soft">Lo justo.</span>
+          Tecnologías.
         </h2>
         <div className="chips" data-reveal>
           {STACK.map(s => (

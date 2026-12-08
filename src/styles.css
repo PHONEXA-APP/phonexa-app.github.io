@@ -1,5 +1,5 @@
 /*
- * Phonexa — verde y blanco, con el lenguaje visual de la plantilla «Recents».
+ * Phonexa: verde y blanco.
  * Host Grotesk a peso 400 con interletrado negativo, titulares en dos tonos
  * (negro + gris), mucho blanco, cifras grandes, botones píldora y una tarjeta
  * protagonista en degradado verde.
@@ -153,7 +153,7 @@ code {
   font-variant-numeric: tabular-nums;
 }
 
-/* ─── Tipografía ─── */
+/* Tipografía */
 
 .title-xl,
 .title-lg,
@@ -203,7 +203,7 @@ code {
   color: var(--green-ink);
 }
 
-/* ─── Botones ─── */
+/* Botones */
 
 .btn {
   display: inline-flex;
@@ -314,7 +314,7 @@ code {
   gap: 0.75rem 1.5rem;
 }
 
-/* ─── Estructura ─── */
+/* Estructura */
 
 .shell {
   min-height: 100dvh;
@@ -373,7 +373,7 @@ code {
   margin: 0;
 }
 
-/* ─── Cabecera ─── */
+/* Cabecera */
 
 .topbar {
   position: sticky;
@@ -488,7 +488,7 @@ code {
   height: 1.05rem;
 }
 
-/* ─── Barra inferior (móvil), estilo de la barra de la app en la maqueta ─── */
+/* Barra inferior (móvil), estilo de la barra de la app en la maqueta */
 
 .tabbar {
   position: fixed;
@@ -536,7 +536,7 @@ code {
   background: var(--green-tint);
 }
 
-/* ─── Maquetas de teléfono ─── */
+/* Maquetas de teléfono */
 
 .phone {
   position: relative;
@@ -743,7 +743,7 @@ code {
   margin-bottom: 0.15rem;
 }
 
-/* ─── Letra grande interactiva ─── */
+/* Letra grande interactiva */
 
 .spell {
   display: grid;
@@ -799,7 +799,7 @@ code {
   margin-top: 2rem;
 }
 
-/* ─── Pasos numerados ─── */
+/* Pasos numerados */
 
 .steps-wrap {
   display: grid;
@@ -868,7 +868,7 @@ code {
   text-align: center;
 }
 
-/* ─── Cifras ─── */
+/* Cifras */
 
 .stats {
   display: grid;
@@ -908,7 +908,7 @@ code {
   color: var(--muted);
 }
 
-/* ─── «Nunca hará» ─── */
+/* «Nunca hará» */
 
 .never {
   display: grid;
@@ -941,7 +941,7 @@ code {
   color: var(--green);
 }
 
-/* ─── Preguntas ─── */
+/* Preguntas */
 
 .faq {
   display: grid;
@@ -997,7 +997,7 @@ code {
   max-width: 40rem;
 }
 
-/* ─── Llamada final ─── */
+/* Llamada final */
 
 .final {
   padding: 4.5rem 0 3rem;
@@ -1015,7 +1015,7 @@ code {
   gap: 1rem 2rem;
 }
 
-/* ─── Pie ─── */
+/* Pie */
 
 .footer {
   border-top: 1px solid var(--line);
@@ -1084,7 +1084,7 @@ code {
   text-decoration: none;
 }
 
-/* ─── Pantallas de la app (Aprender, Reto, Resultado) ─── */
+/* Pantallas de la app (Aprender, Reto, Resultado) */
 
 .app {
   max-width: 34rem;
@@ -1316,9 +1316,14 @@ code {
   height: 3rem;
 }
 
-.btn[data-playing='true'] {
+.btn[data-playing='true'],
+.btn[data-playing='true']:hover:not(:disabled) {
   background: var(--green);
   color: #04150f;
+}
+
+.btn[data-playing='true']:hover:not(:disabled) {
+  filter: brightness(1.06);
 }
 
 .eq {
@@ -1701,7 +1706,7 @@ code {
   margin-top: 1.75rem;
 }
 
-/* ─── Acerca ─── */
+/* Acerca */
 
 .about-hero {
   padding: 3rem 0 1rem;
@@ -1797,7 +1802,7 @@ code {
   font-size: 0.9375rem;
 }
 
-/* ─── Avisos ─── */
+/* Avisos */
 
 .toast {
   position: fixed;
@@ -1846,7 +1851,7 @@ code {
   }
 }
 
-/* ─── Entrada de pantallas ─── */
+/* Entrada de pantallas */
 
 .screen {
   animation: screen-in 0.45s var(--ease) both;
@@ -1936,18 +1941,18 @@ code {
   font-size: 1rem;
 }
 
-/* ═══════════════════════════════════════════════════════════════════════════
- * Movimiento — efectos de la plantilla «Recents» adaptados a Phonexa.
+/*
+ * Movimiento — efectos de scroll.
  * Los drivers de src/lib/motion.ts escriben variables (--p, --v, --f…) y aquí
  * se convierten en transformaciones. Curvas de la plantilla:
  * cubic-bezier(.2,.8,.2,1) y cubic-bezier(.2,.75,.2,1).
- * ═══════════════════════════════════════════════════════════════════════════ */
+ */
 
 :root {
   interpolate-size: allow-keywords;
 }
 
-/* ─── Aparición al entrar en pantalla (escalonada con --i) ─── */
+/* Aparición al entrar en pantalla (escalonada con --i) */
 
 [data-reveal] {
   opacity: 0;
@@ -1963,7 +1968,7 @@ code {
   transform: none;
 }
 
-/* ─── Titulares de entrada: línea por línea, con desenfoque ─── */
+/* Titulares de entrada: línea por línea, con desenfoque */
 
 .hero-title .line {
   display: block;
@@ -1983,7 +1988,7 @@ code {
   }
 }
 
-/* ─── Hero: mazo de pantallas fijo ─── */
+/* Hero: mazo de pantallas fijo */
 
 .deck {
   position: relative;
@@ -2199,7 +2204,7 @@ code {
   color: var(--muted);
 }
 
-/* ─── Pantallas: «Eso es toda la app» ─── */
+/* Pantallas: «Eso es toda la app» */
 
 .screens figcaption em {
   font-style: normal;
@@ -2215,7 +2220,7 @@ code {
     0 0 0 1px rgba(12, 14, 17, 0.08);
 }
 
-/* ─── Fila horizontal: Phonexa deletreado ─── */
+/* Fila horizontal: Phonexa deletreado */
 
 .xtrack {
   position: relative;
@@ -2317,7 +2322,7 @@ code {
   animation: line-in 0.55s var(--ease-out) both;
 }
 
-/* ─── Pasos: la línea crece con el scroll ─── */
+/* Pasos: la línea crece con el scroll */
 
 .steps {
   position: relative;
@@ -2351,7 +2356,7 @@ code {
   }
 }
 
-/* ─── Panel de progreso que se abre ─── */
+/* Panel de progreso que se abre */
 
 .open {
   position: relative;
@@ -2424,7 +2429,7 @@ code {
   }
 }
 
-/* ─── Instalar: teléfonos en paralaje ─── */
+/* Instalar: teléfonos en paralaje */
 
 .install {
   display: grid;
@@ -2471,7 +2476,7 @@ code {
   will-change: transform;
 }
 
-/* ─── «Nunca hará»: tachado progresivo ─── */
+/* «Nunca hará»: tachado progresivo */
 
 .never li.strike {
   white-space: nowrap;
@@ -2504,7 +2509,7 @@ code {
   }
 }
 
-/* ─── Preguntas: apertura suave ─── */
+/* Preguntas: apertura suave */
 
 .faq details::details-content {
   block-size: 0;
@@ -2539,7 +2544,7 @@ code {
   color: var(--green-ink);
 }
 
-/* ─── Final: las pantallas se vuelven el ícono ─── */
+/* Final: las pantallas se vuelven el ícono */
 
 .final {
   padding-top: 5rem;
@@ -2596,7 +2601,7 @@ code {
   }
 }
 
-/* ─── Enlaces y botones ─── */
+/* Enlaces y botones */
 
 .link {
   transition:
@@ -2619,7 +2624,7 @@ code {
   box-shadow: 0 10px 24px -14px rgba(10, 76, 64, 0.7);
 }
 
-/* ─── Transición entre pantallas (View Transitions) ─── */
+/* Transición entre pantallas (View Transitions) */
 
 .topbar {
   view-transition-name: topbar;
@@ -2656,7 +2661,7 @@ code {
   }
 }
 
-/* ─── Movimiento reducido ─── */
+/* Movimiento reducido */
 
 @media (prefers-reduced-motion: reduce) {
   [data-reveal] {
@@ -2677,11 +2682,11 @@ code {
   }
 }
 
-/* ═══════════════════════════════════════════════════════════════════════════
+/*
  * Vidrio estilo iOS sobre las tarjetas verdes («Liquid Glass»): tinte blanco
  * translúcido con desenfoque y saturación, brillo especular arriba a la
  * izquierda, filo de luz superior, rebote inferior y sombra verde suave.
- * ═══════════════════════════════════════════════════════════════════════════ */
+ */
 
 .gl,
 .pill-glass,
@@ -2720,7 +2725,7 @@ code {
   filter: brightness(0) invert(1) drop-shadow(0 1px 1px rgba(3, 38, 22, 0.25));
 }
 
-/* ─── Barra de las maquetas: con íconos ─── */
+/* Barra de las maquetas: con íconos */
 
 .phone-tabs span {
   display: flex;
@@ -2736,7 +2741,7 @@ code {
   stroke-width: 2;
 }
 
-/* ─── Detalles de las tarjetas en las maquetas ─── */
+/* Detalles de las tarjetas en las maquetas */
 
 .m-top {
   display: flex;
@@ -2829,7 +2834,7 @@ code {
   color: rgba(255, 255, 255, 0.85);
 }
 
-/* ─── Botón de vidrio sobre verde ─── */
+/* Botón de vidrio sobre verde */
 
 .btn-glass {
   border: 0;
@@ -2842,7 +2847,7 @@ code {
     rgba(2, 34, 19, 0.38);
 }
 
-/* ═══ Pantalla de racha ═══ */
+/* Pantalla de racha */
 
 .streak {
   display: flex;
@@ -3306,7 +3311,7 @@ code {
     rgba(2, 34, 19, 0.3);
 }
 
-/* ═══ Hoja «Descarga Phonexa» ═══ */
+/* Hoja «Descarga Phonexa» */
 
 .install-sheet {
   width: min(26rem, calc(100% - 1.5rem));
@@ -3430,7 +3435,7 @@ code {
   font-weight: 600;
 }
 
-/* ─── Hero: texto centrado junto al teléfono (sin hueco al empezar el scroll) ─── */
+/* Hero: texto centrado junto al teléfono (sin hueco al empezar el scroll) */
 
 .deck-label {
   top: var(--y, 0px);
@@ -3451,7 +3456,7 @@ code {
   }
 }
 
-/* ─── Equipo: fotos ─── */
+/* Equipo: fotos */
 
 img.avatar {
   object-fit: cover;
@@ -3487,7 +3492,7 @@ img.avatar {
   margin-left: -0.45rem;
 }
 
-/* ─── Fuego en la racha en miniatura ─── */
+/* Fuego en la racha en miniatura */
 
 .m-flame {
   background:

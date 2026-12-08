@@ -23,13 +23,15 @@ export type Progress = {
   best: number;
   /** Racha guardada con «Guardar y salir», para retomarla. */
   saved: number;
-  /** Partidas jugadas. */
+  /** Retos terminados (retomar una racha guardada no cuenta como otro). */
   games: number;
+  /** Respuestas correctas en total. */
+  correct: number;
   /** IDs de tarjetas ya repasadas en «Aprender». */
   seen: number[];
 };
 
-const DEFAULT_PROGRESS: Progress = { best: 0, saved: 0, games: 0, seen: [] };
+const DEFAULT_PROGRESS: Progress = { best: 0, saved: 0, games: 0, correct: 0, seen: [] };
 
 export const loadProgress = (): Progress => ({ ...DEFAULT_PROGRESS, ...read('progress', DEFAULT_PROGRESS) });
 export const saveProgress = (p: Progress): void => write('progress', p);

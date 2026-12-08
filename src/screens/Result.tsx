@@ -40,6 +40,10 @@ export default function Result() {
             <b className="num">{progress.games}</b>
           </li>
           <li>
+            <span>Aciertos en total</span>
+            <b className="num">{progress.correct}</b>
+          </li>
+          <li>
             <span>Tarjetas repasadas</span>
             <b className="num">{progress.seen.length} de 26</b>
           </li>

@@ -179,8 +179,8 @@ export function PhoneStreak() {
             <span>Mejor</span>
           </div>
           <div>
-            <b>9</b>
-            <span>Retos</span>
+            <b>41</b>
+            <span>Aciertos</span>
           </div>
         </div>
         <p className="m-msg">¿Sigues con la siguiente pregunta?</p>

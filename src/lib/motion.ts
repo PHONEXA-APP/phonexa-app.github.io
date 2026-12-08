@@ -1,7 +1,7 @@
 import { useEffect, useRef, type RefObject } from 'react';
 
 /**
- * Motor de animaciones ligadas al scroll, al estilo de la plantilla «Recents».
+ * Motor de animaciones ligadas al scroll.
  *
  * Cada efecto es un «driver» que lee la posición de su elemento y escribe variables CSS
  * (`--p`, `--v`…). El CSS decide qué transformar con ellas; así no hay renders de React

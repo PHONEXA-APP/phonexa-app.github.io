@@ -44,11 +44,11 @@ export default function Quiz({ resume }: { resume: boolean }) {
   const prevBest = useRef(progress.best);
   const started = useRef(false);
 
-  // Al iniciar: contar la partida y consumir la racha guardada si se retoma.
+  // Al retomar, la racha guardada se consume.
   useEffect(() => {
     if (!started.current) {
       started.current = true;
-      update(p => ({ ...p, games: resume ? p.games : p.games + 1, saved: resume ? 0 : p.saved }));
+      if (resume) update(p => ({ ...p, saved: 0 }));
     }
     return () => {
       if (pending.current) window.clearTimeout(pending.current);
@@ -65,10 +65,11 @@ export default function Quiz({ resume }: { resume: boolean }) {
         ...p,
         best: Math.max(p.best, finalStreak),
         saved: reason === 'saved' ? finalStreak : 0,
+        games: resume ? p.games : p.games + 1,
       }));
       navigate(href.result, true);
     },
-    [question, setLastRun, update],
+    [question, resume, setLastRun, update],
   );
 
   const questionLeft = useCountdown(
@@ -96,7 +97,7 @@ export default function Quiz({ resume }: { resume: boolean }) {
       if (option === question.card.word) {
         const s = streak + 1;
         setStreak(s);
-        update(p => (s > p.best ? { ...p, best: s } : p));
+        update(p => ({ ...p, correct: (p.correct ?? 0) + 1, best: Math.max(p.best, s) }));
         pending.current = window.setTimeout(() => setPhase('continue'), 900);
       } else {
         pending.current = window.setTimeout(() => finish('wrong', streak), 1400);
@@ -182,8 +183,8 @@ export default function Quiz({ resume }: { resume: boolean }) {
               <span>Mejor</span>
             </div>
             <div>
-              <b className="num">{progress.games}</b>
-              <span>Retos</span>
+              <b className="num">{progress.correct}</b>
+              <span>Aciertos</span>
             </div>
           </div>
 

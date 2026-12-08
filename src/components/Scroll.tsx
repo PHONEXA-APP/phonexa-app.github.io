@@ -5,7 +5,7 @@ import { approach, clamp, useDriver, useViewProgress } from '../lib/motion';
 import { PhoneHome, PhoneLearn, PhoneQuiz, PhoneStreak } from './Phones';
 
 /**
- * Fila horizontal fija: el scroll vertical la desplaza de lado (la «ecuación» de Recents).
+ * Fila horizontal fija: el scroll vertical la desplaza de lado.
  * Aquí deletrea PHONEXA con el alfabeto aeronáutico; cada palabra suena al tocarla.
  */
 const SPELL = 'PHONEXA'.split('').map(l => ALPHABET.find(c => c.letter === l)!);

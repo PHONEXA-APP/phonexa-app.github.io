@@ -4,7 +4,7 @@ import { approach, clamp, useDriver } from '../lib/motion';
 import { PhoneHome, PhoneLearn, PhoneQuiz, PhoneStreak } from './Phones';
 
 /**
- * Hero con el mazo de pantallas fijo al hacer scroll (como el de «Recents»):
+ * Hero con el mazo de pantallas fijo al hacer scroll:
  * la pantalla del frente sale por la derecha, la siguiente avanza y crece,
  * y el texto de la izquierda cambia con ella.
  */

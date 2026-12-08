@@ -370,7 +370,7 @@ export default function Home() {
       {/* Preguntas */}
       <section className="section faq" style={{ paddingTop: 0 }}>
         <h2 className="title-lg" data-reveal>
-          Preguntas, <span className="soft">respondidas sin rodeos.</span>
+          Preguntas <span className="soft">frecuentes.</span>
         </h2>
         <div>
           {faq.map((f, n) => (
