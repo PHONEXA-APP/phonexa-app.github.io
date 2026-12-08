@@ -29,8 +29,8 @@
 
   /* Degradado del logo (kit de marca): #3DDC84 → #16A35F → #0B4D36, 135°. */
   --hero-grad:
-    radial-gradient(120% 95% at 85% 0%, rgba(91, 229, 156, 0.55) 0%, rgba(91, 229, 156, 0) 55%),
-    linear-gradient(135deg, #3ddc84 0%, #16a35f 55%, #0b4d36 100%);
+    radial-gradient(110% 90% at 90% 0%, rgba(70, 220, 140, 0.4) 0%, rgba(70, 220, 140, 0) 55%),
+    linear-gradient(135deg, #179a5a 0%, #0f7a47 52%, #0a4a33 100%);
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease-soft: cubic-bezier(0.2, 0.75, 0.2, 1);
 
@@ -670,10 +670,10 @@ code {
   display: flex;
   align-items: center;
   gap: 0.45rem;
-  padding: 0.5rem 0.55rem;
-  border-radius: 0.75rem;
+  padding: 0.36rem 0.5rem;
+  border-radius: 0.7rem;
   background: var(--surface-2);
-  margin-top: 0.3rem;
+  margin-top: 0.2rem;
   font-weight: 500;
 }
 
@@ -1482,7 +1482,7 @@ code {
 }
 
 .q-card {
-  padding: 1.25rem;
+  padding: 0.9rem;
   border-radius: 1.75rem;
   background: var(--surface);
 }
@@ -1490,9 +1490,9 @@ code {
 .q-visual {
   display: grid;
   place-items: center;
-  height: 9.5rem;
-  border-radius: 1.35rem;
-  margin-bottom: 1.1rem;
+  height: 8rem;
+  border-radius: 1.2rem;
+  margin-bottom: 0.9rem;
 }
 
 .q-visual.grad-card {
@@ -1546,24 +1546,24 @@ code {
   font-size: clamp(1.3rem, 4.6vw, 1.6rem);
   letter-spacing: -0.035em;
   line-height: 1.12;
-  margin-bottom: 1rem;
+  margin: 0 0.25rem 0.75rem;
 }
 
 .options {
   list-style: none;
   margin: 0;
-  padding: 0.2rem 0.9rem;
-  border-radius: 1.35rem;
+  padding: 0 0.8rem;
+  border-radius: 1.2rem;
   background: var(--surface-2);
 }
 
 .option {
   display: flex;
   align-items: center;
-  gap: 0.8rem;
+  gap: 0.7rem;
   width: 100%;
-  min-height: 3.5rem;
-  padding: 0.6rem 0;
+  min-height: 3rem;
+  padding: 0.4rem 0;
   background: none;
   border: 0;
   border-bottom: 1px solid var(--line);
@@ -1582,8 +1582,8 @@ code {
 }
 
 .option .row-dot {
-  width: 2rem;
-  height: 2rem;
+  width: 1.75rem;
+  height: 1.75rem;
   background: var(--surface);
   font-size: 0.8125rem;
   color: var(--muted);
@@ -2688,17 +2688,20 @@ code {
 .grad-icon {
   position: relative;
   color: #fff;
+  font-weight: 500;
+  /* Vidrio oscuro: tinte verde profundo + reflejo blanco arriba. Así el texto
+   * blanco mantiene contraste aunque el degradado de atrás sea claro. */
   background:
-    radial-gradient(120% 140% at 0% 0%, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0) 52%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.09) 100%);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
-  backdrop-filter: blur(14px) saturate(140%);
+    linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.03) 55%),
+    rgba(2, 34, 19, 0.3);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  backdrop-filter: blur(16px) saturate(150%);
   box-shadow:
-    inset 0 1px 0.5px rgba(255, 255, 255, 0.75),
-    inset 0 -1px 0.5px rgba(255, 255, 255, 0.16),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.16),
-    0 8px 18px -10px rgba(3, 38, 22, 0.55);
-  text-shadow: 0 1px 1.5px rgba(3, 38, 22, 0.2);
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.45),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.12),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.12),
+    0 8px 18px -10px rgba(2, 30, 16, 0.6);
+  text-shadow: 0 1px 1px rgba(2, 30, 16, 0.25);
 }
 
 .pill-glass {
@@ -2835,35 +2838,96 @@ code {
 
 .btn-glass:hover {
   background:
-    radial-gradient(120% 140% at 0% 0%, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0) 52%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0.14) 100%);
+    linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.06) 55%),
+    rgba(2, 34, 19, 0.38);
 }
 
 /* ═══ Pantalla de racha ═══ */
 
 .streak {
-  min-height: min(40rem, calc(100svh - 9rem));
   display: flex;
   flex-direction: column;
   padding: 1.25rem;
   border-radius: 2rem;
+  isolation: isolate;
+}
+
+/* Brillo cálido que sube desde abajo, como una fogata. */
+.streak::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: auto -20% -35% -20%;
+  height: 70%;
+  background: radial-gradient(50% 60% at 50% 100%, rgba(255, 150, 40, 0.38), rgba(255, 150, 40, 0) 70%);
+  animation: glow-breathe 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes glow-breathe {
+  50% {
+    opacity: 0.65;
+    transform: scaleY(0.92);
+  }
 }
 
 /* Llama gigante de fondo, como marca de agua. */
 .streak-mark {
   position: absolute !important;
-  z-index: 0 !important;
+  z-index: -1 !important;
   right: -3.5rem;
-  bottom: 4rem;
-  width: 17rem;
-  height: 17rem;
-  color: rgba(255, 255, 255, 0.08);
+  bottom: 5rem;
+  width: 16rem;
+  height: 16rem;
+  color: rgba(255, 255, 255, 0.07);
   stroke-width: 1.2;
   pointer-events: none;
 }
 
+/* Chispas que suben. */
+.embers {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.embers i {
+  position: absolute;
+  left: var(--x);
+  bottom: -0.5rem;
+  width: var(--s, 5px);
+  height: var(--s, 5px);
+  border-radius: 50%;
+  background: #ffd36b;
+  box-shadow:
+    0 0 6px 1px rgba(255, 170, 50, 0.9),
+    0 0 14px 3px rgba(255, 110, 30, 0.45);
+  opacity: 0;
+  animation: ember var(--t, 3s) var(--d, 0s) linear infinite;
+}
+
+@keyframes ember {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  12% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--dx, 12px), -22rem, 0) scale(0.3);
+  }
+}
+
 /* Temporizador circular de vidrio. */
-.ring {
+.s-ring {
   display: grid;
   place-items: center;
   width: 2.75rem;
@@ -2871,7 +2935,7 @@ code {
   border-radius: 999px;
 }
 
-.ring svg {
+.s-ring svg {
   position: absolute;
   inset: 0.2rem;
   width: calc(100% - 0.4rem);
@@ -2881,62 +2945,88 @@ code {
   stroke-width: 2.6;
 }
 
-.ring circle:first-child {
-  stroke: rgba(255, 255, 255, 0.22);
+.s-ring circle:first-child {
+  stroke: rgba(255, 255, 255, 0.2);
 }
 
-.ring circle:last-child {
+.s-ring circle:last-child {
   stroke: #fff;
   stroke-linecap: round;
   stroke-dasharray: 94.25;
   transition: stroke-dashoffset 1s linear;
 }
 
-.ring b {
-  font-weight: 500;
+.s-ring b {
+  font-weight: 600;
   font-size: 0.875rem;
 }
 
 .streak-num {
   display: flex;
   align-items: flex-end;
-  gap: 0.6rem;
-  margin-top: 2rem;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
 }
 
+/* Ficha de fuego: degradado cálido con brillo que respira. */
 .flame {
+  position: relative;
   display: grid;
   place-items: center;
-  width: 3.5rem;
-  height: 3.5rem;
-  border-radius: 1.1rem;
+  width: 3.75rem;
+  height: 3.75rem;
+  border-radius: 1.15rem;
   align-self: center;
-  animation: flame-pop 0.6s var(--ease-out) both;
+  background:
+    radial-gradient(90% 90% at 30% 15%, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 55%),
+    linear-gradient(165deg, #ffd54f 0%, #ff9b2b 45%, #f2541b 100%);
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.8),
+    inset 0 -2px 4px rgba(170, 40, 0, 0.35),
+    0 0 0 1px rgba(255, 255, 255, 0.25),
+    0 10px 28px -6px rgba(255, 110, 20, 0.75);
+  animation:
+    flame-pop 0.6s var(--ease-out) both,
+    flame-glow 2.2s 0.6s ease-in-out infinite;
 }
 
 .flame svg {
-  width: 1.75rem;
-  height: 1.75rem;
-  fill: rgba(255, 255, 255, 0.95);
+  width: 1.9rem;
+  height: 1.9rem;
+  fill: #fff;
   stroke: none;
-  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.55));
-  animation: flicker 2.4s ease-in-out infinite;
+  filter: drop-shadow(0 1px 2px rgba(160, 40, 0, 0.45));
+  transform-origin: 50% 90%;
+  animation: flicker 1.6s ease-in-out infinite;
 }
 
 @keyframes flame-pop {
   from {
-    transform: scale(0.6) rotate(-8deg);
+    transform: scale(0.5) rotate(-12deg);
     opacity: 0;
+  }
+}
+
+@keyframes flame-glow {
+  50% {
+    box-shadow:
+      inset 0 1px 0.5px rgba(255, 255, 255, 0.8),
+      inset 0 -2px 4px rgba(170, 40, 0, 0.35),
+      0 0 0 1px rgba(255, 255, 255, 0.25),
+      0 12px 40px -4px rgba(255, 130, 20, 0.95);
   }
 }
 
 @keyframes flicker {
   0%,
   100% {
-    transform: scale(1);
+    transform: scale(1) rotate(0);
   }
-  50% {
-    transform: scale(1.08) translateY(-1px);
+  30% {
+    transform: scale(1.06, 1.1) rotate(-2deg);
+  }
+  60% {
+    transform: scale(0.97, 1.03) rotate(2deg);
   }
 }
 
@@ -2945,41 +3035,43 @@ code {
   font-size: clamp(6rem, 28vw, 8.5rem);
   line-height: 0.78;
   letter-spacing: -0.065em;
+  text-shadow:
+    0 2px 0 rgba(3, 38, 22, 0.12),
+    0 0 36px rgba(255, 170, 60, 0.45);
   animation: line-in 0.6s var(--ease-out) both;
 }
 
 .streak-num > span:last-child {
   font-size: 1.5rem;
   letter-spacing: -0.04em;
-  color: rgba(255, 255, 255, 0.85);
   padding-bottom: 0.15rem;
 }
 
-/* Segmentos hacia el récord: se encienden uno a uno. */
+/* Segmentos hacia el récord: se encienden uno a uno, en fuego. */
 .segs {
   display: flex;
   gap: 0.3rem;
-  margin-top: 1.75rem;
+  margin-top: 1.5rem;
 }
 
 .segs i {
   flex: 1;
-  height: 0.45rem;
+  height: 0.5rem;
   border-radius: 99px;
-  background: rgba(255, 255, 255, 0.18);
-  box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.25);
+  background: rgba(3, 40, 22, 0.32);
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.15), 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
 .segs i.on {
-  background: #fff;
-  box-shadow: 0 0 10px rgba(255, 255, 255, 0.55);
+  background: linear-gradient(90deg, #ffe17a, #ffa53a);
+  box-shadow: 0 0 10px rgba(255, 160, 50, 0.7);
   animation: seg-on 0.4s var(--ease-out) both;
   animation-delay: calc(var(--i, 0) * 45ms + 0.2s);
 }
 
 @keyframes seg-on {
   from {
-    background: rgba(255, 255, 255, 0.18);
+    background: rgba(3, 40, 22, 0.32);
     box-shadow: none;
     transform: scaleY(0.6);
   }
@@ -2987,15 +3079,25 @@ code {
 
 .streak-note {
   margin-top: 0.7rem;
-  font-size: 0.875rem;
-  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.streak-note.hot {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 0.3rem 0.75rem;
+  border-radius: 99px;
+  color: #4a1800;
+  background: linear-gradient(90deg, #ffe17a, #ffa53a);
+  box-shadow: 0 6px 18px -6px rgba(255, 140, 30, 0.8);
 }
 
 .streak-stats {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  margin-top: 1.5rem;
-  padding: 0.9rem 0.25rem;
+  margin-top: 1.25rem;
+  padding: 0.85rem 0.25rem;
   border-radius: 1.35rem;
 }
 
@@ -3004,38 +3106,38 @@ code {
 }
 
 .streak-stats div + div {
-  border-left: 1px solid rgba(255, 255, 255, 0.22);
+  border-left: 1px solid rgba(255, 255, 255, 0.18);
 }
 
 .streak-stats b {
   display: block;
-  font-weight: 400;
+  font-weight: 500;
   font-size: 1.6rem;
   line-height: 1.1;
   letter-spacing: -0.045em;
 }
 
 .streak-stats span {
-  font-size: 0.75rem;
-  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.8125rem;
+  color: rgba(255, 255, 255, 0.92);
 }
 
 .streak .foot {
-  margin-top: auto;
-  padding-top: 1.75rem;
+  margin-top: 1.5rem;
   display: grid;
   gap: 0.6rem;
 }
 
 .streak .msg {
   font-size: 1.4rem;
+  font-weight: 500;
   letter-spacing: -0.035em;
   line-height: 1.1;
 }
 
 .streak .sub {
-  font-size: 0.8125rem;
-  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.92);
   margin-bottom: 0.4rem;
 }
 
@@ -3188,15 +3290,20 @@ code {
   color: #0c0e11;
 }
 
-.m-stats + .m-btn {
+.m-msg {
   margin-top: auto;
+  margin-bottom: 0.2rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
 }
 
 .m-btn.gl {
   color: #fff;
   background:
-    radial-gradient(120% 140% at 0% 0%, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0) 52%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.09) 100%);
+    linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.03) 55%),
+    rgba(2, 34, 19, 0.3);
 }
 
 /* ═══ Hoja «Descarga Phonexa» ═══ */
@@ -3378,4 +3485,101 @@ img.avatar {
 
 .faces img + img {
   margin-left: -0.45rem;
+}
+
+/* ─── Fuego en la racha en miniatura ─── */
+
+.m-flame {
+  background:
+    radial-gradient(90% 90% at 30% 15%, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 55%),
+    linear-gradient(165deg, #ffd54f 0%, #ff9b2b 45%, #f2541b 100%) !important;
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.8),
+    0 4px 12px -3px rgba(255, 110, 20, 0.8) !important;
+}
+
+.m-segs i {
+  background: rgba(3, 40, 22, 0.32);
+}
+
+.m-segs i.on {
+  background: linear-gradient(90deg, #ffe17a, #ffa53a);
+  box-shadow: 0 0 5px rgba(255, 160, 50, 0.7);
+}
+
+.m-streak-num b {
+  text-shadow: 0 0 18px rgba(255, 170, 60, 0.45);
+}
+
+.m-streak::after {
+  content: '';
+  position: absolute;
+  inset: auto -20% -30% -20%;
+  height: 60%;
+  background: radial-gradient(50% 60% at 50% 100%, rgba(255, 150, 40, 0.35), rgba(255, 150, 40, 0) 70%);
+  pointer-events: none;
+}
+
+.m-streak .embers i {
+  --s: 3px;
+}
+
+/* Contraste del texto secundario sobre el degradado. */
+.m-note,
+.m-stats span,
+.m-foot,
+.m-top {
+  color: rgba(255, 255, 255, 0.95);
+}
+
+/* Racha actual en el encabezado del reto: en fuego cuando hay racha. */
+.pill.hot {
+  color: #4a1800;
+  background: linear-gradient(90deg, #ffe17a, #ffa53a);
+  box-shadow: 0 6px 16px -8px rgba(255, 140, 30, 0.9);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .embers,
+  .streak::before {
+    display: none;
+  }
+
+  .flame,
+  .flame svg {
+    animation: none;
+  }
+}
+
+.m-streak {
+  isolation: isolate;
+}
+
+.m-streak > .embers {
+  position: absolute;
+}
+
+.m-streak::after {
+  z-index: -1;
+}
+
+.m-streak-num {
+  margin-top: 1.1rem;
+}
+
+.m-streak-num b {
+  font-size: 4.2rem;
+}
+
+.m-flame {
+  width: 1.9rem !important;
+  height: 1.9rem !important;
+}
+
+.m-segs {
+  margin-top: 1rem;
+}
+
+.m-stats {
+  margin-top: 0.8rem;
 }

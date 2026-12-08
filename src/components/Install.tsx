@@ -80,6 +80,7 @@ export function InstallButton({
   children?: ReactNode;
   icon?: boolean;
 }) {
+  const installed = useInstalled();
   const { canInstall, install } = useInstallPrompt();
   const dialog = useRef<HTMLDialogElement>(null);
   const [platform] = useState(detect);
@@ -89,6 +90,9 @@ export function InstallButton({
     if (canInstall) void install();
     else dialog.current?.showModal();
   };
+
+  // Dentro de la app instalada no tiene sentido ofrecer descargarla.
+  if (installed) return null;
 
   return (
     <>

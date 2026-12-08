@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { ALPHABET } from '../data/alphabet';
 import { IconCards, IconCheck, IconFlame, IconHome, IconInfo, IconPlay, IconTarget } from './Icons';
 
@@ -29,6 +29,28 @@ function Phone({ children, tab }: { children: ReactNode; tab: number }) {
           ))}
         </div>
       </div>
+    </div>
+  );
+}
+
+/** Chispas que suben detrás de la racha (posiciones fijas, sin aleatoriedad). */
+export function Embers({ n = 14 }: { n?: number }) {
+  return (
+    <div className="embers" aria-hidden="true">
+      {Array.from({ length: n }, (_, i) => (
+        <i
+          key={i}
+          style={
+            {
+              '--x': `${(i * 41 + 7) % 96}%`,
+              '--d': `${((i * 0.37) % 2.8).toFixed(2)}s`,
+              '--t': `${2.4 + (i % 5) * 0.45}s`,
+              '--s': `${3 + (i % 3) * 1.5}px`,
+              '--dx': `${(i % 2 ? 1 : -1) * (6 + (i % 4) * 5)}px`,
+            } as CSSProperties
+          }
+        />
+      ))}
     </div>
   );
 }
@@ -121,6 +143,7 @@ export function PhoneStreak() {
     <Phone tab={2}>
       <div className="mini-card mini-grad m-streak">
         <IconFlame className="m-streak-mark" />
+        <Embers n={8} />
         <div className="m-top">
           <span className="m-chip gl">
             <IconCheck /> ¡Correcto!
@@ -160,6 +183,7 @@ export function PhoneStreak() {
             <span>Retos</span>
           </div>
         </div>
+        <p className="m-msg">¿Sigues con la siguiente pregunta?</p>
         <div className="m-btn">Sí, continuar</div>
         <div className="m-btn gl">Guardar y salir</div>
       </div>

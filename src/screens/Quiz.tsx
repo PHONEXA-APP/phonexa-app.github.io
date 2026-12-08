@@ -4,6 +4,7 @@ import { play, stop } from '../lib/audio';
 import { href, navigate } from '../lib/router';
 import { useProgress, type LastRun } from '../lib/progress';
 import { IconCheck, IconFlame, IconPlay, IconX } from '../components/Icons';
+import { Embers } from '../components/Phones';
 
 type Phase = 'question' | 'answered' | 'continue';
 
@@ -136,11 +137,12 @@ export default function Quiz({ resume }: { resume: boolean }) {
       <div className="screen app">
         <section className="grad-card streak" aria-live="polite">
           <IconFlame className="streak-mark" />
+          <Embers n={Math.min(22, 8 + streak * 2)} />
           <div className="grad-top">
             <span className="pill pill-glass">
               <IconCheck /> ¡Correcto!
             </span>
-            <span className="ring gl num" role="timer" aria-label={`${continueLeft} segundos para guardar automáticamente`}>
+            <span className="s-ring gl num" role="timer" aria-label={`${continueLeft} segundos para guardar automáticamente`}>
               <svg viewBox="0 0 36 36" aria-hidden="true">
                 <circle cx="18" cy="18" r="15" />
                 <circle cx="18" cy="18" r="15" style={{ strokeDashoffset: 94.25 * (1 - left) }} />
@@ -162,7 +164,7 @@ export default function Quiz({ resume }: { resume: boolean }) {
               <i key={i} className={i < streak ? 'on' : undefined} style={{ ['--i' as string]: i }} />
             ))}
           </div>
-          <p className="streak-note">
+          <p className={`streak-note${record && best > 0 ? ' hot' : ''}`}>
             {record
               ? best > 0
                 ? `¡Nuevo récord! Superaste tu mejor racha de ${best}.`
@@ -216,7 +218,7 @@ export default function Quiz({ resume }: { resume: boolean }) {
           <small>Pregunta {used.current.length}</small>
           <h1>Reto</h1>
         </div>
-        <span className="pill pill-green num" aria-label={`Racha actual: ${streak}`}>
+        <span className={`pill num ${streak > 0 ? 'hot' : 'pill-green'}`} aria-label={`Racha actual: ${streak}`}>
           <IconFlame /> Racha {streak}
         </span>
       </div>
