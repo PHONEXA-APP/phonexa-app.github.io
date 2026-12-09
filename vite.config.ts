@@ -2,7 +2,7 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 
-// Ruta base del despliegue. Ej.: VITE_BASE=/phonexa/ para GitHub Pages en un subdirectorio.
+// Ruta base del despliegue: «/» en https://phonexa-app.github.io; otra solo si se publica en un subdirectorio.
 const base = process.env.VITE_BASE ?? '/';
 
 export default defineConfig({

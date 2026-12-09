@@ -8,7 +8,7 @@ export const AUTHOR = {
   role: 'Backend Software Engineer',
   photo: `${base}team/leonardo.webp`,
   github: 'https://github.com/Leonardo-Martinez-M',
-  repo: 'https://github.com/Leonardo-Martinez-M/PHONEXA-PWA',
+  repo: 'https://github.com/PHONEXA-APP/phonexa-app.github.io',
 };
 
 /** Compañeros de trabajo que colaboraron en el desarrollo de Phonexa. */

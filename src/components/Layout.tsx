@@ -46,7 +46,7 @@ export function Layout({ route, children }: { route: Route; children: ReactNode 
             <img src={`${base}brand/phonexa-icon.svg`} alt="" width={28} height={28} />
             Phonexa
           </a>
-          <nav className="topnav" aria-label="Principal">
+          <nav className="topnav" aria-label="Principal" data-keep-scroll>
             {NAV.slice(1).map(n => (
               <a key={n.to} href={n.to} aria-current={n.match.includes(route.name) ? 'page' : undefined}>
                 {n.label}
@@ -126,7 +126,7 @@ export function Layout({ route, children }: { route: Route; children: ReactNode 
         </footer>
       )}
 
-      <nav className="tabbar" aria-label="Principal">
+      <nav className="tabbar" aria-label="Principal" data-keep-scroll>
         {NAV.map(({ to, label, match, Icon }) => (
           <a key={to} href={to} aria-current={match.includes(route.name) ? 'page' : undefined}>
             <Icon />

@@ -14,7 +14,7 @@ Phonexa es una app para estudiantes de aviación y de control de tránsito aére
 
 Es una Progressive Web App: se instala desde el navegador en Android, iPhone o computadora y funciona sin conexión. El progreso (mejor racha, retos, aciertos y tarjetas repasadas) se guarda solo en el dispositivo.
 
-Sitio: https://leonardo-martinez-m.github.io/PHONEXA-PWA/
+Sitio: https://phonexa-app.github.io/
 
 ## Tecnologías
 
@@ -37,11 +37,11 @@ npm run build     # compila en dist/
 npm run preview   # sirve dist/ para probar la instalación y el modo offline
 ```
 
-`VITE_BASE` define la ruta base si la app se publica en un subdirectorio (por ejemplo `/PHONEXA-PWA/`).
+`VITE_BASE` define la ruta base si la app se publica en un subdirectorio (por ejemplo `/phonexa/`). En https://phonexa-app.github.io es `/`.
 
 ## Despliegue
 
-`.github/workflows/deploy.yml` publica en GitHub Pages con cada push a `main` (Settings › Pages › Source: GitHub Actions). Si el sitio tiene dominio propio, el build usa la raíz `/`; si no, `/PHONEXA-PWA/`.
+`.github/workflows/deploy.yml` publica en GitHub Pages con cada push a `main` (Settings › Pages › Source: GitHub Actions). Como el repo se llama `phonexa-app.github.io` (o si se configura un dominio propio), la app se publica en la raíz `/`; en otro repo usaría `/<nombre-del-repo>/`.
 
 ## Estructura
 

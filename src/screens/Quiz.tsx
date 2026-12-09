@@ -173,6 +173,10 @@ export default function Quiz({ resume }: { resume: boolean }) {
               : `Te ${best + 1 - streak === 1 ? 'falta 1' : `faltan ${best + 1 - streak}`} para superar tu récord de ${best}.`}
           </p>
 
+          <button type="button" className="pill pill-glass listen-pill" onClick={() => play(question.card.audio)}>
+            <IconPlay /> Escuchar «{question.card.word}»
+          </button>
+
           <div className="streak-stats gl">
             <div>
               <b className="num">{streak}</b>

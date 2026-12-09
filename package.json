@@ -31,8 +31,9 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/Leonardo-Martinez-M/PHONEXA-PWA.git"
+    "url": "https://github.com/PHONEXA-APP/phonexa-app.github.io.git"
   },
+  "homepage": "https://phonexa-app.github.io/",
   "contributors": [
     "IngEsau (https://github.com/IngEsau)",
     "IngGabrielGonzalez99 (https://github.com/IngGabrielGonzalez99)"

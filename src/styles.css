@@ -3589,3 +3589,19 @@ img.avatar {
 .m-stats {
   margin-top: 0.8rem;
 }
+
+/* Escuchar la palabra en la racha y en el resultado */
+.listen-pill {
+  align-self: flex-start;
+  margin-top: 1rem;
+  padding: 0.5rem 0.95rem;
+  border: 0;
+  border-radius: 99px;
+  font: inherit;
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+
+.listen-answer {
+  margin-top: 1rem;
+}

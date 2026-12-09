@@ -1,6 +1,9 @@
 import { href } from '../lib/router';
 import { useProgress } from '../lib/progress';
 import { streakMessage } from '../lib/quiz';
+import { ALPHABET } from '../data/alphabet';
+import { play } from '../lib/audio';
+import { IconPlay } from '../components/Icons';
 
 const REASON = {
   wrong: 'Respuesta incorrecta',
@@ -12,6 +15,7 @@ export default function Result() {
   const { progress, lastRun } = useProgress();
   const streak = lastRun?.streak ?? 0;
   const lost = lastRun !== null && lastRun.reason !== 'saved';
+  const answerCard = lastRun?.answer ? ALPHABET.find(c => c.word === lastRun.answer) : undefined;
 
   return (
     <div className="screen app">
@@ -29,6 +33,12 @@ export default function Result() {
             {lost && lastRun?.answer ? `La respuesta era ${lastRun.answer}.` : streak === 1 ? 'Un acierto seguido.' : `${streak} aciertos seguidos.`}
           </span>
         </h1>
+
+        {lost && answerCard && (
+          <button type="button" className="btn btn-outline btn-sm listen-answer" onClick={() => play(answerCard.audio)}>
+            <IconPlay /> Escuchar «{answerCard.word}»
+          </button>
+        )}
 
         <ul className="kv">
           <li>
