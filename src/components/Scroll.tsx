@@ -88,20 +88,23 @@ export function Collapse() {
     const el = ref.current;
     if (!el) return;
     const vh = innerHeight;
-    const top = el.getBoundingClientRect().top;
-    const target = clamp((0.92 * vh - top) / (0.55 * vh));
-    cur.current = cur.current < 0 ? target : approach(cur.current, target, dt, 8);
+    const r = el.getBoundingClientRect();
+    // Empieza cuando el bloque ya se ve completo y termina cerca del centro de la pantalla.
+    const mid = r.top + r.height / 2;
+    const target = clamp((0.78 * vh - mid) / (0.36 * vh));
+    cur.current = cur.current < 0 ? target : approach(cur.current, target, dt, 6);
     const v = cur.current;
-    const a = easeInOut(clamp(v / 0.72));
-    const b = clamp((v - 0.72) / 0.28);
+    const a = easeInOut(clamp(v / 0.65));
+    const b = easeInOut(clamp((v - 0.5) / 0.45));
     cards.current.forEach((card, i) => {
       if (!card) return;
       card.style.setProperty('--x', (i * 1.12 * (1 - a)).toFixed(4));
       card.style.setProperty('--s', (1 - 0.31 * a).toFixed(4));
       card.style.setProperty('--o', (1 - b).toFixed(3));
+      card.style.setProperty('--c', (0.526 * b).toFixed(4));
     });
     el.style.setProperty('--io', b.toFixed(3));
-    el.style.setProperty('--is', (0.82 + 0.18 * b).toFixed(4));
+    el.style.setProperty('--is', (0.86 + 0.14 * b).toFixed(4));
     return v !== target;
   });
 

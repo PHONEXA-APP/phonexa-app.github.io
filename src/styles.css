@@ -2560,7 +2560,7 @@ code {
 
 @media (max-width: 767px) {
   .ga {
-    --gfit: 0.42;
+    --gfit: 0.5;
   }
 }
 
@@ -2573,6 +2573,7 @@ code {
   transform-origin: 0 100%;
   transform: translate3d(calc(15.5rem * var(--gfit) * var(--x, 0)), 0, 0) scale(var(--s, 1));
   opacity: var(--o, 1);
+  clip-path: inset(calc(var(--c, 0) * 100%) 0 0 0 round calc(var(--c, 0) * 2.6rem));
   will-change: transform;
 }
 
